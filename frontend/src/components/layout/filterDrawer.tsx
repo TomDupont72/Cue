@@ -5,11 +5,9 @@ import { useTranslation } from "react-i18next";
 
 import type {
   FacetFilters,
-  FacetLabels,
   FacetOption,
   FacetOptions,
-  FacetSelection,
-  FacetValue
+  FacetSelection
 } from "@/lib/facets/facet.types";
 
 import { Button } from "@/components/ui/button";
@@ -24,20 +22,18 @@ import {
 } from "@/components/ui/drawer";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-type FilterDrawerProps<TSchema extends object> = {
-  labels: FacetLabels<TSchema>;
-  options: FacetOptions<TSchema>;
-  value: FacetFilters<TSchema>;
-  onApply: (value: FacetFilters<TSchema>) => void;
+type FilterDrawerProps<Key extends string> = {
+  labels: Record<Key, string>;
+  options: FacetOptions<Key>;
+  value: FacetFilters<Key>;
+  onApply: (value: FacetFilters<Key>) => void;
   title?: ReactNode;
   triggerLabel?: ReactNode;
   applyLabel?: ReactNode;
   selectAllLabel?: ReactNode;
 };
 
-type FacetKey<TSchema> = Extract<keyof TSchema, string>;
-
-export default function FilterDrawer<TSchema extends object>({
+export default function FilterDrawer<Key extends string>({
   labels,
   options,
   value,
@@ -46,14 +42,14 @@ export default function FilterDrawer<TSchema extends object>({
   triggerLabel,
   applyLabel,
   selectAllLabel
-}: FilterDrawerProps<TSchema>) {
+}: FilterDrawerProps<Key>) {
   const { t } = useTranslation();
   const isMobile = useMediaQuery("(max-width: 48rem)", { noSsr: true });
   const componentId = useId();
   const [open, setOpen] = useState(false);
   const [draftValue, setDraftValue] = useState(value);
 
-  const facetKeys = Object.keys(options) as FacetKey<TSchema>[];
+  const facetKeys = Object.keys(options) as Key[];
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
@@ -63,14 +59,8 @@ export default function FilterDrawer<TSchema extends object>({
     setOpen(nextOpen);
   };
 
-  const handleFacetChange = (facetKey: FacetKey<TSchema>, selection: FacetSelection) => {
-    setDraftValue(
-      (currentValue) =>
-        ({
-          ...currentValue,
-          [facetKey]: selection
-        }) as FacetFilters<TSchema>
-    );
+  const handleFacetChange = (facetKey: Key, selection: FacetSelection) => {
+    setDraftValue((current) => ({ ...current, [facetKey]: selection }));
   };
 
   const handleApply = () => {
@@ -107,8 +97,8 @@ export default function FilterDrawer<TSchema extends object>({
                 key={facetKey}
                 idPrefix={`${componentId}-${facetKey}`}
                 label={labels[facetKey]}
-                options={options[facetKey] as readonly FacetOption<FacetValue>[]}
-                selection={draftValue[facetKey] as FacetSelection}
+                options={options[facetKey]}
+                selection={draftValue[facetKey]}
                 selectAllLabel={selectAllLabel ?? t("common:labels.groupedSelection")}
                 onSelectionChange={(selection) => handleFacetChange(facetKey, selection)}
               />
@@ -131,7 +121,7 @@ export default function FilterDrawer<TSchema extends object>({
 type FacetSectionProps = {
   idPrefix: string;
   label: string;
-  options: readonly FacetOption<FacetValue>[];
+  options: readonly FacetOption[];
   selection: FacetSelection;
   selectAllLabel: ReactNode;
   onSelectionChange: (selection: FacetSelection) => void;

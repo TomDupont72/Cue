@@ -10,20 +10,21 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 
-type GroupButtonProps = {
-  categories: Record<string, string>;
+type GroupButtonProps<Key extends string> = {
+  categories: Record<Key, string>;
   category: string;
-  onCategoryChange: (category: string) => void;
+  onCategoryChange: (category: Key) => void;
   prefix?: string;
 };
 
-export default function GroupDropdownMenu({
+export default function GroupDropdownMenu<Key extends string>({
   categories,
   category,
   onCategoryChange,
   prefix
-}: GroupButtonProps) {
+}: GroupButtonProps<Key>) {
   const { t } = useTranslation();
+  const keys = Object.keys(categories) as Key[];
   const labelPrefix = prefix ?? t("common:labels.by");
 
   return (
@@ -42,13 +43,9 @@ export default function GroupDropdownMenu({
         }
       />
       <DropdownMenuContent>
-        {Object.entries(categories).map(([categoriesItem, categoriesName]) => (
-          <DropdownMenuItem
-            variant="default"
-            key={categoriesItem}
-            onClick={() => onCategoryChange(categoriesItem)}
-          >
-            <Heading level={4}>{categoriesName}</Heading>
+        {keys.map((key) => (
+          <DropdownMenuItem variant="default" key={key} onClick={() => onCategoryChange(key)}>
+            <Heading level={4}>{categories[key]}</Heading>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -1,82 +1,79 @@
-import { useTable } from "@tanstack/react-table";
+import {
+  columnFacetingFeature,
+  columnFilteringFeature,
+  constructFilterFn,
+  createColumnHelper,
+  createFacetedRowModel,
+  createFilteredRowModel,
+  tableFeatures,
+  useTable,
+  type Row
+} from "@tanstack/react-table";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
-import type { UserSeriesGetResponse } from "@/features/user/types/user.types";
-import type {
-  UserSeriesFacetMetrics,
-  UserSeriesFacetMetricsFor,
-  UserSeriesFacetSchema,
-  UserSeriesFiltersFor,
-  UserSeriesFilterKey,
-  UserSeriesGroupBy
-} from "@/features/user/types/userSeriesFacets.types";
-import type { FacetOptionValues } from "@/lib/facets/facet.types";
+import type { SeriesSectionItem } from "@/features/user/types/user.types";
+import type { FacetSelection } from "@/lib/facets/facet.types";
 
-import {
-  userSeriesColumns,
-  userSeriesGroupsFromRowModel,
-  userSeriesTableFeatures
-} from "@/features/user/utils/userSeriesTable";
-import {
-  createColumnFacetMetrics,
-  facetFiltersToColumnFilters
-} from "@/lib/facets/tanstackTableFacets";
+import { userSeriesFacets, type SeriesFacetKey } from "@/features/user/facets/userSeriesFacets";
+import { getFacetOptions, type FacetLimit } from "@/lib/facets/facetMetrics";
 
-type UseUserSeriesTableParams<TKey extends UserSeriesFilterKey> = {
-  series: UserSeriesGetResponse["series"];
-  filters: UserSeriesFiltersFor<TKey>;
-  optionValues: Pick<FacetOptionValues<UserSeriesFacetSchema>, TKey>;
-  groupBy?: UserSeriesGroupBy;
-};
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnFacetingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  facetedRowModel: createFacetedRowModel()
+});
 
-export function useUserSeriesTable<TKey extends UserSeriesFilterKey>({
-  series,
-  filters,
-  optionValues,
-  groupBy
-}: UseUserSeriesTableParams<TKey>) {
-  const facetKeys = Object.keys(filters) as TKey[];
+const matchesSelection = constructFilterFn({
+  resolveFilterValue: (ids: string[]) => new Set(ids),
+  filter: (ids: string[], selected: Set<string>) => ids.some((id) => selected.has(id)),
+  autoRemove: (value) => value == null
+});
+
+const columnHelper = createColumnHelper<typeof features, SeriesSectionItem>();
+const columns = columnHelper.columns(
+  Object.entries(userSeriesFacets).map(([id, facet]) =>
+    columnHelper.accessor(facet.getIds, { id, filterFn: matchesSelection })
+  )
+);
+
+type SeriesRow = Row<typeof features, SeriesSectionItem>;
+
+function metricRows(rows: SeriesRow[], key: SeriesFacetKey) {
+  return rows.map((row) => ({
+    ids: row.getValue<string[]>(key),
+    watchedMinutes: row.original.watchedMinutes
+  }));
+}
+
+export function useUserSeriesTable(
+  series: SeriesSectionItem[],
+  filters?: Partial<Record<SeriesFacetKey, FacetSelection>>
+) {
+  const { t } = useTranslation();
   const columnFilters = useMemo(
-    () => facetFiltersToColumnFilters<UserSeriesFacetSchema>(filters, optionValues),
-    [filters, optionValues]
+    () =>
+      Object.entries(filters ?? {}).flatMap(([id, selection]) =>
+        selection?.mode === "include" ? [{ id, value: selection.ids }] : []
+      ),
+    [filters]
   );
-  const grouping = useMemo(() => (groupBy ? [groupBy] : []), [groupBy]);
+  const table = useTable({ features, columns, data: series, state: { columnFilters } });
 
-  const table = useTable({
-    features: userSeriesTableFeatures,
-    columns: userSeriesColumns,
-    data: series,
-    state: { columnFilters, grouping }
-  });
+  function getOptions(key: SeriesFacetKey, top?: FacetLimit) {
+    const items = userSeriesFacets[key].getOptions(series, t);
+    const rows = table.getColumn(key)!.getFacetedRowModel().rows;
+    const filtered = metricRows(rows, key);
+    if (!top || top.limit >= items.length) return getFacetOptions(items, filtered);
 
-  const groups = groupBy ? userSeriesGroupsFromRowModel(table.getRowModel()) : [];
-  const facetMetrics: Partial<UserSeriesFacetMetrics> = {};
-  const getWatchedMinutes = (item: UserSeriesGetResponse["series"][number]) => item.watchedMinutes;
-
-  for (const facetKey of facetKeys) {
-    switch (facetKey) {
-      case "status":
-        facetMetrics.status = createColumnFacetMetrics(
-          table.getColumn("status")!,
-          getWatchedMinutes
-        );
-        break;
-
-      case "genre":
-        facetMetrics.genre = createColumnFacetMetrics(table.getColumn("genre")!, getWatchedMinutes);
-        break;
-
-      case "provider":
-        facetMetrics.provider = createColumnFacetMetrics(
-          table.getColumn("provider")!,
-          getWatchedMinutes
-        );
-        break;
-    }
+    const allRows = table.getPreFilteredRowModel().rows;
+    return getFacetOptions(items, filtered, {
+      ...top,
+      allRows: rows === allRows ? filtered : metricRows(allRows, key),
+      otherLabel: t("common:labels.others")
+    });
   }
 
-  return {
-    groups,
-    facetMetrics: facetMetrics as UserSeriesFacetMetricsFor<TKey>
-  };
+  return { table, getOptions };
 }

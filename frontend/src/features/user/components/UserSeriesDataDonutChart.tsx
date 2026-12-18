@@ -14,8 +14,7 @@ import {
   type ChartConfig
 } from "@/components/ui/chart";
 import { USER_SERIES_STATUS_CHART_COLOR } from "@/features/user/constants/userSeriesStatus";
-import { useUserSeriesView } from "@/features/user/hooks/useUserSeriesView";
-import { SERIES_DATA_METRICS } from "@/features/user/types/userSeriesFacets.types";
+import { useSeriesDistribution } from "@/features/user/hooks/useSeriesDistribution";
 
 type UserSeriesDataDonutChartProps = {
   series: UserSeriesGetResponse["series"];
@@ -24,13 +23,8 @@ type UserSeriesDataDonutChartProps = {
 export default function UserSeriesDataDonutChart({ series }: UserSeriesDataDonutChartProps) {
   const { t } = useTranslation();
 
-  const { filterOptions } = useUserSeriesView({
-    series,
-    filters: { status: { mode: "all" } },
-    metricKeys: SERIES_DATA_METRICS
-  });
-
-  const chartData = filterOptions.status.map((data) => ({
+  const distribution = useSeriesDistribution({ series, dimension: "status" });
+  const chartData = distribution.map((data) => ({
     ...data,
     fill: `var(--color-${data.id})`
   }));

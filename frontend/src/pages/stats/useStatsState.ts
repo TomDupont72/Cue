@@ -1,9 +1,12 @@
 import { useSearchParams } from "react-router-dom";
 
 import type { UserEpisodesActivityPeriod } from "@/features/user/constants/userEpisodesActivity";
-import type { UserSeriesStatsGroupBy } from "@/features/user/types/userSeriesFacets.types";
-import type { FacetMetrics } from "@/lib/facets/facet.types";
 
+import {
+  statsConfig,
+  type StatsGroupBy,
+  type SeriesDataMetric
+} from "@/features/user/facets/seriesViews";
 import { setUrlListParam, setUrlParams } from "@/lib/utils";
 import { statsStateSchema } from "@/pages/stats/statsState.schemas";
 
@@ -14,10 +17,7 @@ export function useStatsState() {
 
   const statsState = statsStateSchema.safeParse({
     groupBy: searchParams.get("group"),
-    filters: {
-      genres: searchParams.getAll("genres"),
-      providers: searchParams.getAll("providers")
-    },
+    filters: searchParams,
     pieMetric: searchParams.get("pieMetric"),
     areaMetric: searchParams.get("areaMetric"),
     areaPeriod: searchParams.get("areaPeriod"),
@@ -25,16 +25,18 @@ export function useStatsState() {
     seriesIds: searchParams.getAll("seriesId")
   });
 
-  const setGroupBy = (groupBy: UserSeriesStatsGroupBy) => {
+  const setGroupBy = (groupBy: StatsGroupBy) => {
     setSearchParams((currentSearchParams) =>
-      setUrlParams(currentSearchParams, [{ name: "group", value: groupBy, defaultValue: "genre" }])
+      setUrlParams(currentSearchParams, [
+        { name: "group", value: groupBy, defaultValue: statsConfig.defaultDimension }
+      ])
     );
   };
 
-  const setPieMetric = (metric: keyof FacetMetrics) => {
+  const setPieMetric = (metric: SeriesDataMetric) => {
     setSearchParams((currentSearchParams) =>
       setUrlParams(currentSearchParams, [
-        { name: "pieMetric", value: metric, defaultValue: "count" }
+        { name: "pieMetric", value: metric, defaultValue: statsConfig.defaultMetric }
       ])
     );
   };

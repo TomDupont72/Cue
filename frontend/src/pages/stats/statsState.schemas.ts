@@ -1,25 +1,19 @@
 import { z } from "zod";
 
-import { facetSelectionSearchParamSchema } from "@/lib/facets/facet.schemas";
+import { statsConfig } from "@/features/user/facets/seriesViews";
+import { userSeriesFacets } from "@/features/user/facets/userSeriesFacets";
+import { createFacetSearchParams } from "@/lib/facets/facet.schemas";
 
 export const statsStateSchema = z.object({
   groupBy: z
-    .enum(["genre", "provider"])
+    .enum(statsConfig.dimensions)
     .nullable()
-    .transform((value) => value ?? "genre"),
-  filters: z
-    .object({
-      genres: facetSelectionSearchParamSchema(),
-      providers: facetSelectionSearchParamSchema()
-    })
-    .transform(({ genres, providers }) => ({
-      genre: genres,
-      provider: providers
-    })),
+    .transform((value) => value ?? statsConfig.defaultDimension),
+  filters: createFacetSearchParams(userSeriesFacets, statsConfig.filters).schema,
   pieMetric: z
-    .enum(["count", "watchedMinutes"])
+    .enum(statsConfig.metrics)
     .nullable()
-    .transform((value) => value ?? "count"),
+    .transform((value) => value ?? statsConfig.defaultMetric),
   areaMetric: z
     .enum(["watchedEpisodes", "watchedMinutes"])
     .nullable()

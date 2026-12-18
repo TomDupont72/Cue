@@ -1,33 +1,33 @@
 import { useSearchParams } from "react-router-dom";
 
-import type {
-  UserSeriesFilters,
-  UserSeriesGroupBy
-} from "@/features/user/types/userSeriesFacets.types";
-
-import { updateUserSeriesFilters } from "@/features/user/utils/userSeriesSearchParams";
+import {
+  dashboardConfig,
+  type DashboardFilters,
+  type DashboardGroupBy
+} from "@/features/user/facets/seriesViews";
 import { setUrlParams } from "@/lib/utils";
-import { dashboardStateSchema } from "@/pages/dashboard/dashboardState.schemas";
+import {
+  dashboardStateSchema,
+  updateUserSeriesFilters
+} from "@/pages/dashboard/dashboardState.schemas";
 
 export function useDashboardState() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const dashboardState = dashboardStateSchema.safeParse({
     groupBy: searchParams.get("group"),
-    filters: {
-      statuses: searchParams.getAll("statuses"),
-      genres: searchParams.getAll("genres"),
-      providers: searchParams.getAll("providers")
-    }
+    filters: searchParams
   });
 
-  const setGroupBy = (groupBy: UserSeriesGroupBy) => {
+  const setGroupBy = (groupBy: DashboardGroupBy) => {
     setSearchParams((currentSearchParams) =>
-      setUrlParams(currentSearchParams, [{ name: "group", value: groupBy, defaultValue: "status" }])
+      setUrlParams(currentSearchParams, [
+        { name: "group", value: groupBy, defaultValue: dashboardConfig.defaultGroup }
+      ])
     );
   };
 
-  const setFilters = (filters: UserSeriesFilters) => {
+  const setFilters = (filters: DashboardFilters) => {
     setSearchParams((currentSearchParams) => updateUserSeriesFilters(currentSearchParams, filters));
   };
 

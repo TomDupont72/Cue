@@ -1,21 +1,23 @@
 import { z } from "zod";
 
-import { facetSelectionSearchParamSchema } from "@/lib/facets/facet.schemas";
+import { dashboardConfig, type DashboardFilters } from "@/features/user/facets/seriesViews";
+import { userSeriesFacets } from "@/features/user/facets/userSeriesFacets";
+import { createFacetSearchParams } from "@/lib/facets/facet.schemas";
+
+const dashboardFilters = createFacetSearchParams(userSeriesFacets, dashboardConfig.filters);
 
 export const dashboardStateSchema = z.object({
   groupBy: z
-    .enum(["status", "recentlyWatched", "timeRemaining"])
+    .enum(dashboardConfig.groups)
     .nullable()
-    .transform((value) => value ?? "status"),
-  filters: z
-    .object({
-      statuses: facetSelectionSearchParamSchema(),
-      genres: facetSelectionSearchParamSchema(),
-      providers: facetSelectionSearchParamSchema()
-    })
-    .transform(({ statuses, genres, providers }) => ({
-      status: statuses,
-      genre: genres,
-      provider: providers
-    }))
+    .transform((value) => value ?? dashboardConfig.defaultGroup),
+  filters: dashboardFilters.schema
 });
+
+export function updateUserSeriesFilters(params: URLSearchParams, filters: DashboardFilters) {
+  const next = new URLSearchParams(params);
+  next.delete("recentlyWatched");
+  next.delete("timeRemaining");
+  dashboardFilters.set(next, filters);
+  return next;
+}
