@@ -35,7 +35,6 @@ export function getFacetOptions(
   const options = withMetrics(items, rows);
   if (!top || top.limit >= options.length) return options;
 
-  // Rank against the whole library, then show the filtered counts in catalog order.
   const global = top.allRows === rows ? options : withMetrics(items, top.allRows);
   const kept = new Set(
     global
@@ -44,7 +43,6 @@ export function getFacetOptions(
       .map((option) => option.id)
   );
 
-  // "other" can already be a real category, e.g. the oldest viewing period.
   let otherId = "other";
   while (kept.has(otherId)) otherId = `_${otherId}`;
   const other = { id: otherId, label: top.otherLabel, count: 0, watchedMinutes: 0 };

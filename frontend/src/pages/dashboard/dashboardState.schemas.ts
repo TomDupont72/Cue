@@ -15,7 +15,6 @@ export const dashboardStateSchema = z.object({
 });
 
 export function updateUserSeriesFilters(params: URLSearchParams, filters: DashboardFilters) {
-  // Clear legacy filter parameters for dimensions now used only as groups.
   const next = new URLSearchParams(params);
   next.delete("recentlyWatched");
   next.delete("timeRemaining");
