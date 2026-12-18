@@ -1,23 +1,25 @@
 import { useTranslation } from "react-i18next";
 
 import type { UserSeriesGetResponse } from "@/features/user/types/user.types";
-import type {
-  UserSeriesFilters,
-  UserSeriesGroupBy
-} from "@/features/user/types/userSeriesFacets.types";
 
 import { Heading } from "@/components/layout/heading";
 import { PageSection } from "@/components/layout/pageSection";
 import { UserSeriesSection } from "@/features/user/components/userSeriesSection";
 import { UserSeriesToolbar } from "@/features/user/components/userSeriesToolbar";
-import { useUserSeriesView } from "@/features/user/hooks/useUserSeriesView";
+import {
+  dashboardConfig,
+  type DashboardFilters,
+  type DashboardGroupBy
+} from "@/features/user/facets/seriesViews";
+import { useSeriesFilters } from "@/features/user/hooks/useSeriesFilters";
+import { useSeriesGroups } from "@/features/user/hooks/useSeriesGroups";
 
 type UserSeriesLibraryProps = {
   series: UserSeriesGetResponse["series"];
-  groupBy: UserSeriesGroupBy;
-  filters: UserSeriesFilters;
-  onGroupByChange: (groupBy: UserSeriesGroupBy) => void;
-  onFiltersChange: (filters: UserSeriesFilters) => void;
+  groupBy: DashboardGroupBy;
+  filters: DashboardFilters;
+  onGroupByChange: (groupBy: DashboardGroupBy) => void;
+  onFiltersChange: (filters: DashboardFilters) => void;
 };
 
 export function UserSeriesLibrary({
@@ -29,11 +31,12 @@ export function UserSeriesLibrary({
 }: UserSeriesLibraryProps) {
   const { t } = useTranslation();
 
-  const { categoryNames, groupCategoryNames, filterOptions, displayedGroups } = useUserSeriesView({
+  const { filteredSeries, filterOptions } = useSeriesFilters({
     series,
     filters,
-    groupBy
+    facets: dashboardConfig.filters
   });
+  const displayedGroups = useSeriesGroups({ series: filteredSeries, groupBy });
 
   return (
     <PageSection>
@@ -45,8 +48,6 @@ export function UserSeriesLibrary({
         <UserSeriesToolbar
           groupBy={groupBy}
           filters={filters}
-          groupCategoryNames={groupCategoryNames}
-          filterCategoryNames={categoryNames}
           filterOptions={filterOptions}
           onGroupByChange={onGroupByChange}
           onFiltersChange={onFiltersChange}

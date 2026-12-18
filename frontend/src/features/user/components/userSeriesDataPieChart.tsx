@@ -20,24 +20,29 @@ import {
   InputGroupInput,
   InputGroupText
 } from "@/components/ui/input-group";
-import { useUserSeriesView } from "@/features/user/hooks/useUserSeriesView";
 import {
-  SERIES_DATA_METRICS,
+  statsConfig,
   type SeriesDataMetric,
-  type UserSeriesFiltersFor,
-  type UserSeriesStatsGroupBy
-} from "@/features/user/types/userSeriesFacets.types";
+  type StatsGroupBy,
+  type StatsFilters
+} from "@/features/user/facets/seriesViews";
+import { getSeriesFacetLabels } from "@/features/user/facets/userSeriesFacets";
+import { useSeriesDistribution } from "@/features/user/hooks/useSeriesDistribution";
 import { durationToString } from "@/features/user/utils/dates";
+import { mapKeys } from "@/lib/facets/defineFacet";
 
-type SeriesDataGroupBy = UserSeriesStatsGroupBy;
+const metricLabels = {
+  count: "common:labels.total",
+  watchedMinutes: "user:stats.watchTime"
+};
 
 type UserSeriesDataPieChartProps = {
   series: UserSeriesGetResponse["series"];
-  groupBy: SeriesDataGroupBy;
-  filters: UserSeriesFiltersFor<SeriesDataGroupBy>;
+  groupBy: StatsGroupBy;
+  filters: StatsFilters;
   metric: SeriesDataMetric;
   limit: number;
-  onGroupByChange: (groupBy: SeriesDataGroupBy) => void;
+  onGroupByChange: (groupBy: StatsGroupBy) => void;
   onMetricChange: (metric: SeriesDataMetric) => void;
   onLimitChange: (limit: number) => void;
 };
@@ -54,20 +59,17 @@ export default function UserSeriesDataPieChart({
 }: UserSeriesDataPieChartProps) {
   const { t } = useTranslation();
 
-  const optionConfig = {
-    [groupBy]: {
-      limit,
-      orderBy: metric
-    }
-  };
-  const { categoryNames, metricNames, filterOptions } = useUserSeriesView({
+  const categoryNames = getSeriesFacetLabels(statsConfig.dimensions, t);
+  const metricNames = mapKeys(statsConfig.metrics, (key) => t(metricLabels[key]));
+  const distribution = useSeriesDistribution({
     series,
+    dimension: groupBy,
     filters,
-    optionConfig,
-    metricKeys: SERIES_DATA_METRICS
+    metric,
+    limit
   });
 
-  const chartData = filterOptions[groupBy].map((data) => ({
+  const chartData = distribution.map((data) => ({
     ...data,
     fill: `var(--color-${data.id})`
   }));
@@ -92,12 +94,12 @@ export default function UserSeriesDataPieChart({
           <GroupDropdownMenu
             categories={categoryNames}
             category={categoryNames[groupBy]}
-            onCategoryChange={(value) => onGroupByChange(value as SeriesDataGroupBy)}
+            onCategoryChange={onGroupByChange}
           />
           <GroupDropdownMenu
             categories={metricNames}
             category={metricNames[metric]}
-            onCategoryChange={(value) => onMetricChange(value as SeriesDataMetric)}
+            onCategoryChange={onMetricChange}
           />
           <InputGroup className="h-9 w-22 p-2 bg-muted/70">
             <InputGroupAddon>

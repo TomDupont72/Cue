@@ -1,8 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-import type { FacetSelection } from "@/lib/facets/facet.types";
-
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -42,21 +40,4 @@ export function setUrlListParam(
   searchParams.delete(name);
 
   values.forEach((value) => searchParams.append(name, String(value)));
-}
-
-export function setUrlSelectionParam(
-  searchParams: URLSearchParams,
-  name: string,
-  selection: FacetSelection
-) {
-  if (selection.mode === "all") {
-    setUrlListParam(searchParams, name, []);
-    return;
-  }
-
-  setUrlListParam(searchParams, name, selection.ids);
-
-  if (selection.ids.length === 0) {
-    searchParams.append(name, "null");
-  }
 }
