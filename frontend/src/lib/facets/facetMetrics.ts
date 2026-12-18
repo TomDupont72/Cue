@@ -47,7 +47,6 @@ export function getFacetOptions(
   while (kept.has(otherId)) otherId = `_${otherId}`;
   const other = { id: otherId, label: top.otherLabel, count: 0, watchedMinutes: 0 };
   for (const row of rows) {
-    // A series may have several genres outside the top N. Count it only once here.
     if (row.ids.some((id) => !kept.has(id))) {
       other.count++;
       other.watchedMinutes += row.watchedMinutes;
