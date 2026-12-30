@@ -28,7 +28,10 @@ import {
   userSeriesPostResponseSchema,
   userEpisodeUpcomingGetResponseSchema,
   userEpisodesActivitySchema,
-  userEpisodesActivityGetParamsSchema
+  userEpisodesActivityGetParamsSchema,
+  userSeriesPatchBodySchema,
+  userSeriesPatchResponseSchema,
+  userSeriesPatchParamsSchema
 } from "@/modules/user/user.schemas.js";
 import { Tags } from "@/shared/enums/tags.js";
 import { AppFastifyInstance } from "@/shared/types/fastify.js";
@@ -68,6 +71,19 @@ export async function userRoutes(app: AppFastifyInstance) {
       }
     },
     handler: userSeriesController.post
+  });
+
+  app.patch("/series/:seriesId", {
+    preHandler: [app.requireAuth],
+    schema: {
+      tags: [Tags.USER],
+      params: userSeriesPatchParamsSchema,
+      body: userSeriesPatchBodySchema,
+      response: {
+        200: userSeriesPatchResponseSchema
+      }
+    },
+    handler: userSeriesController.patch
   });
 
   app.get("/episodes/activity", {

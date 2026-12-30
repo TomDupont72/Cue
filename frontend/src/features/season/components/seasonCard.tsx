@@ -8,7 +8,7 @@ import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/
 import EpisodeCard from "@/features/episode/components/episodeCard";
 import { isEpisodeReleased } from "@/features/episode/utils/episodeRelease";
 import { useUserSeasonDelete } from "@/features/user/hooks/useUserSeasonDelete";
-import { useUserSeasonMutation } from "@/features/user/hooks/useUserSeasonMutation";
+import { useUserSeasonPostMutation } from "@/features/user/hooks/useUserSeasonPostMutation";
 
 type SeasonCardProps = {
   seriesId: number;
@@ -33,7 +33,7 @@ export default function SeasonCard({
     watchedEpisodeIds.has(episode.id)
   ).length;
 
-  const userSeasonPostMutation = useUserSeasonMutation();
+  const userSeasonPostMutation = useUserSeasonPostMutation();
   const userSeasonDeleteMutation = useUserSeasonDelete();
 
   function handleCheckedChange(checked: boolean) {

@@ -16,7 +16,7 @@ import { ProviderCard } from "@/features/provider/components/providerCard";
 import SeriesProductionBadge from "@/features/series/components/seriesProductionBadge";
 import StatusBadge from "@/features/user/components/statusBadge";
 import StatusProgressBar from "@/features/user/components/statusProgressBar";
-import { useUserSeriesMutation } from "@/features/user/hooks/useUserSeriesMutation";
+import { useUserSeriesPostMutation } from "@/features/user/hooks/useUserSeriesPostMutation";
 import { getYear } from "@/lib/utils";
 
 type SeriesOverviewProps = {
@@ -37,7 +37,7 @@ export function SeriesOverview({
 }: SeriesOverviewProps) {
   const { t } = useTranslation();
 
-  const userSeriesPostMutation = useUserSeriesMutation();
+  const userSeriesPostMutation = useUserSeriesPostMutation();
 
   const startYear = getYear(series.firstAirDate);
   const endYear = getYear(series.lastAirDate);

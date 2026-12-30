@@ -13,7 +13,7 @@ import EpisodeCardDetails from "@/features/episode/components/episodeCardDetails
 import { getEpisodeReleaseDayDifference } from "@/features/episode/utils/episodeRelease";
 import { SeriesLinkBadge } from "@/features/series/components/seriesLinkBadge";
 import { useUserEpisodeDelete } from "@/features/user/hooks/useUserEpisodeDelete";
-import { useUserEpisodePost } from "@/features/user/hooks/useUserEpisodePost";
+import { useUserEpisodePostMutation } from "@/features/user/hooks/useUserEpisodePostMutation";
 import { cn } from "@/lib/utils";
 
 type EpisodeCardProps = {
@@ -33,7 +33,7 @@ export default function EpisodeCard({
 }: EpisodeCardProps) {
   const { t } = useTranslation();
 
-  const userEpisodePostMutation = useUserEpisodePost();
+  const userEpisodePostMutation = useUserEpisodePostMutation();
   const userEpisodeDeleteMutation = useUserEpisodeDelete();
 
   const remainingDays = getEpisodeReleaseDayDifference(episode.airDate);

@@ -30,7 +30,7 @@ export const userSeriesRepository = {
     });
   },
 
-  async upsert(
+  async create(
     userId: string,
     seriesId: number,
     data: UserSeriesUpdate,
@@ -40,7 +40,7 @@ export const userSeriesRepository = {
     return db.userSeries.upsert({
       where: { userId_seriesId: { userId, seriesId } },
       create: { userId, seriesId, ...data, addedAt },
-      update: data
+      update: {}
     });
   },
 

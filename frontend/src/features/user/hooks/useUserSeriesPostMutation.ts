@@ -10,7 +10,7 @@ import { userCachePolicy } from "@/features/user/cache/userCachePolicy";
 import { queryKeys } from "@/lib/queryKeys";
 import { useOptimisticMutation } from "@/lib/useOptimisticMutation";
 
-export function useUserSeriesMutation() {
+export function useUserSeriesPostMutation() {
   return useOptimisticMutation<
     UserSeriesPostResponse,
     Error,

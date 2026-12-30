@@ -7,6 +7,8 @@ import {
   UserSeasonDeleteParams,
   UserSeasonPostParams,
   UserSeriesGetParams,
+  UserSeriesPatchBody,
+  UserSeriesPatchParams,
   UserSeriesPostBody,
   UserSeriesPostParams,
   UserSeriesReconcilePostParams
@@ -25,6 +27,15 @@ export const userSeriesController = {
     reply: FastifyReply
   ) {
     const result = await userService.seriesPost(request.user.id, request.params, request.body);
+
+    return reply.send(result);
+  },
+
+  async patch(
+    request: FastifyRequest<{ Params: UserSeriesPatchParams; Body: UserSeriesPatchBody }>,
+    reply: FastifyReply
+  ) {
+    const result = await userService.seriesPatch(request.user.id, request.params, request.body);
 
     return reply.send(result);
   }
