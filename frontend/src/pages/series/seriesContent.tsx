@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import SeriesDetails from "@/features/series/components/seriesDetails";
 import { SeriesOverview } from "@/features/series/components/seriesOverview";
 import { useSeries } from "@/features/series/hooks/useSeries";
-import { useSeriesImportMutation } from "@/features/series/hooks/useSeriesImportMutation";
+import { useSeriesImportPostMutation } from "@/features/series/hooks/useSeriesImportPostMutation";
 import { getWatchProgress } from "@/features/user/utils/watchProgress";
 import { useSeriesState } from "@/pages/series/useSeriesState";
 
@@ -19,19 +19,19 @@ export default function SeriesContent() {
   const seriesState = useSeriesState();
 
   const seriesQuery = useSeries(seriesState.data?.id ?? 0, seriesState.data?.id !== undefined);
-  const seriesImportMutation = useSeriesImportMutation();
+  const seriesImportPostMutation = useSeriesImportPostMutation();
 
   useEffect(() => {
     if (!seriesQuery.isEnabled && seriesState.data?.tmdbId) {
-      seriesImportMutation.mutate(seriesState.data.tmdbId);
+      seriesImportPostMutation.mutate(seriesState.data.tmdbId);
     }
-  }, [seriesQuery.isEnabled, seriesState.data?.tmdbId, seriesImportMutation]);
+  }, [seriesQuery.isEnabled, seriesState.data?.tmdbId, seriesImportPostMutation]);
 
   if (!seriesState.success || (!seriesState.data?.tmdbId && !seriesState.data?.id)) {
     return <ErrorState error={t("errors:invalidRequest")} />;
   }
 
-  if (seriesQuery.isPending || seriesImportMutation.isPending) {
+  if (seriesQuery.isPending || seriesImportPostMutation.isPending) {
     return <LoadingState />;
   }
 
@@ -39,11 +39,11 @@ export default function SeriesContent() {
     return <ErrorState error={seriesQuery.error} onRetry={() => seriesQuery.refetch()} />;
   }
 
-  if (seriesImportMutation.isError && seriesState.data?.tmdbId) {
+  if (seriesImportPostMutation.isError && seriesState.data?.tmdbId) {
     return (
       <ErrorState
-        error={seriesImportMutation.error}
-        onRetry={() => seriesImportMutation.mutate(seriesState.data.tmdbId!)}
+        error={seriesImportPostMutation.error}
+        onRetry={() => seriesImportPostMutation.mutate(seriesState.data.tmdbId!)}
       />
     );
   }

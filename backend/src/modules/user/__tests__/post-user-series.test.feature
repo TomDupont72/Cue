@@ -57,33 +57,21 @@ Feature: POST /api/user/series/:seriesId
             | fixture             |
             | @userSeries.existed |
 
-    Scenario: Post user series - Set favorite
-        When I send a POST request to "/api/user/series/1" with body:
-            | isFavorite |
-            | true       |
-
-        Then the response status should be 200
-        And the database should have these user series fields updated:
-            | key     | userId | seriesId            | isFavorite |
-            | updated | user-1 | @series.addedSeries | true       |
-
-        And the response body should exactly match this fixture:
-            | fixture             |
-            | @userSeries.updated |
-
-    Scenario: Post user series - Unset favorite
+    Scenario: Post user series - Preserve favorite when already added
         When I send a POST request to "/api/user/series/3" with body:
             | isFavorite |
             | false      |
 
         Then the response status should be 200
-        And the database should have these user series fields updated:
-            | key     | userId | seriesId               | isFavorite |
-            | updated | user-1 | @series.favoriteSeries | false      |
+        And the database should contain exactly these user series:
+            | key     | userId | seriesId               |
+            |         | user-1 | @series.addedSeries    |
+            | existed | user-1 | @series.favoriteSeries |
+            |         | user-2 | @series.notAddedSeries |
 
         And the response body should exactly match this fixture:
             | fixture             |
-            | @userSeries.updated |
+            | @userSeries.existed |
 
     Scenario: Post user series - Already added by another user
         Given authentication as "user-2"

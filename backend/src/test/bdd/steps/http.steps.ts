@@ -61,6 +61,10 @@ Given("authentication as {string}", function (this: ApiWorld, userId: string) {
   this.authenticateAs(userId);
 });
 
+Given("no authentication", function (this: ApiWorld) {
+  this.authenticateAs(null);
+});
+
 Given("called by worker", function (this: ApiWorld) {
   this.authenticateAsWorker();
 });
@@ -94,6 +98,13 @@ When(
       method: parseHttpMethod(method),
       url
     });
+  }
+);
+
+When(
+  "I send a {word} request to {string} with an empty JSON object",
+  async function (this: ApiWorld, method: string, url: string) {
+    await this.sendRequest({ method: parseHttpMethod(method), url, payload: {} });
   }
 );
 

@@ -8,7 +8,7 @@ import { userCachePolicy } from "@/features/user/cache/userCachePolicy";
 import { queryKeys } from "@/lib/queryKeys";
 import { useOptimisticMutation } from "@/lib/useOptimisticMutation";
 
-export function useUserSeasonMutation() {
+export function useUserSeasonPostMutation() {
   return useOptimisticMutation<
     UserSeasonPostResponse,
     Error,
