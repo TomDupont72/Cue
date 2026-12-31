@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { EpisodeCardEpisode, EpisodeCardSeries } from "@/features/episode/types/episode.types";
 
+import ConfirmDialog from "@/components/layout/confirmDialog";
 import { Heading } from "@/components/layout/heading";
 import Picture from "@/components/layout/picture";
 import { RoundedCheckbox } from "@/components/layout/roundedCheckbox";
@@ -32,23 +34,20 @@ export default function EpisodeCard({
   displayEpisodeRedirection = false
 }: EpisodeCardProps) {
   const { t } = useTranslation();
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const userEpisodePostMutation = useUserEpisodePostMutation();
   const userEpisodeDeleteMutation = useUserEpisodeDelete();
+  const params = { seriesId: series.id, episodeId: episode.id };
 
   const remainingDays = getEpisodeReleaseDayDifference(episode.airDate);
   const path = episode.stillPath ?? series.backdropPath;
 
   function handleCheckedChange(checked: boolean) {
-    const params = {
-      seriesId: series.id,
-      episodeId: episode.id
-    };
-
     if (checked) {
       userEpisodePostMutation.mutate(params);
     } else {
-      userEpisodeDeleteMutation.mutate(params);
+      setConfirmOpen(true);
     }
   }
 
@@ -145,6 +144,16 @@ export default function EpisodeCard({
           displayEpisodeRedirection={displayEpisodeRedirection}
         />
       </DialogContent>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={t("episode:delete.episode")}
+        description={episode.name}
+        confirmLabel={t("common:actions.delete")}
+        variant="destructive"
+        onConfirm={() => userEpisodeDeleteMutation.mutateAsync(params)}
+      />
     </Dialog>
   );
 }
