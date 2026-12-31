@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SeasonCardEpisode, SeasonCardSeason } from "@/features/season/types/season.types";
 
+import ConfirmDialog from "@/components/layout/confirmDialog";
 import { Heading } from "@/components/layout/heading";
 import { RoundedCheckbox } from "@/components/layout/roundedCheckbox";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -26,6 +28,7 @@ export default function SeasonCard({
   watchedEpisodeIds
 }: SeasonCardProps) {
   const { t } = useTranslation();
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const now = new Date();
   const releasedEpisodes = episodes.filter((episode) => isEpisodeReleased(episode.airDate, now));
@@ -35,17 +38,13 @@ export default function SeasonCard({
 
   const userSeasonPostMutation = useUserSeasonPostMutation();
   const userSeasonDeleteMutation = useUserSeasonDelete();
+  const params = { seriesId, seasonId: season.id };
 
   function handleCheckedChange(checked: boolean) {
-    const params = {
-      seriesId,
-      seasonId: season.id
-    };
-
     if (checked) {
       userSeasonPostMutation.mutate(params);
     } else {
-      userSeasonDeleteMutation.mutate(params);
+      setConfirmOpen(true);
     }
   }
 
@@ -95,6 +94,19 @@ export default function SeasonCard({
           />
         ))}
       </AccordionContent>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={
+          season.seasonNumber === 0
+            ? t("episode:delete.specials")
+            : t("episode:delete.season", { number: season.seasonNumber })
+        }
+        confirmLabel={t("common:actions.remove")}
+        variant="destructive"
+        onConfirm={() => userSeasonDeleteMutation.mutateAsync(params)}
+      />
     </AccordionItem>
   );
 }

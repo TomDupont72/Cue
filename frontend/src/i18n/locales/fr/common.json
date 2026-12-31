@@ -27,7 +27,13 @@
     "total": "Total",
     "top": "Top"
   },
+  "confirmDialog": {
+    "title": "Confirmer cette action ?"
+  },
   "actions": {
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "remove": "Retirer",
     "filterMySeries": "Filtrer mes séries",
     "apply": "Appliquer"
   }

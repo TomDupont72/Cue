@@ -38,13 +38,15 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  forceOverlay = false,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
+  forceOverlay?: boolean;
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      <DialogOverlay forceRender={forceOverlay} />
       <div className="fixed inset-0 z-50 overflow-y-auto p-6">
         <div className="grid min-h-full place-items-center">
           <DialogPrimitive.Popup
