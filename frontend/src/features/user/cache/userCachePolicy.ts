@@ -4,7 +4,12 @@ import { queryKeys } from "@/lib/queryKeys";
 
 type UserCacheInvalidationPolicy = (seriesId: number) => readonly InvalidateQueryFilters[];
 type UserCacheCommand =
-  "episodeAdded" | "episodeRemoved" | "seasonAdded" | "seasonRemoved" | "seriesChanged";
+  | "episodeAdded"
+  | "episodeRemoved"
+  | "seasonAdded"
+  | "seasonRemoved"
+  | "seriesChanged"
+  | "seriesRemoved";
 
 type UserCacheInvalidationOptions = {
   refetchEpisodesFeed?: boolean;
@@ -37,5 +42,6 @@ export const userCachePolicy = {
   episodeRemoved: invalidateUserProjections,
   seasonAdded: invalidateUserProjections,
   seasonRemoved: invalidateUserProjections,
-  seriesChanged: invalidateUserProjections
+  seriesChanged: invalidateUserProjections,
+  seriesRemoved: invalidateUserProjections
 } satisfies Record<UserCacheCommand, UserCacheInvalidationPolicy>;

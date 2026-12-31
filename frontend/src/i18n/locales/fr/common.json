@@ -34,6 +34,7 @@
     "cancel": "Annuler",
     "confirm": "Confirmer",
     "delete": "Supprimer",
+    "deleteWarning": "Cette action est irréversible.",
     "filterMySeries": "Filtrer mes séries",
     "apply": "Appliquer"
   }

@@ -37,7 +37,7 @@ export default function EpisodeCard({
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const userEpisodePostMutation = useUserEpisodePostMutation();
-  const userEpisodeDeleteMutation = useUserEpisodeDelete();
+  const userEpisodeDelete = useUserEpisodeDelete();
   const params = { seriesId: series.id, episodeId: episode.id };
 
   const remainingDays = getEpisodeReleaseDayDifference(episode.airDate);
@@ -125,7 +125,7 @@ export default function EpisodeCard({
           <RoundedCheckbox
             checked={isWatched}
             onChange={handleCheckedChange}
-            disabled={userEpisodePostMutation.isPending || userEpisodeDeleteMutation.isPending}
+            disabled={userEpisodePostMutation.isPending || userEpisodeDelete.isPending}
             absolute="right-center"
             className="z-20"
           />
@@ -138,7 +138,7 @@ export default function EpisodeCard({
           series={series}
           isWatched={isWatched}
           onCheckedChange={handleCheckedChange}
-          isPending={userEpisodePostMutation.isPending || userEpisodeDeleteMutation.isPending}
+          isPending={userEpisodePostMutation.isPending || userEpisodeDelete.isPending}
           remainingDays={remainingDays}
           displayName={displayName}
           displayEpisodeRedirection={displayEpisodeRedirection}
@@ -149,10 +149,10 @@ export default function EpisodeCard({
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={t("episode:delete.episode")}
-        description={episode.name}
+        description={t("common:actions.deleteWarning")}
         confirmLabel={t("common:actions.delete")}
         variant="destructive"
-        onConfirm={() => userEpisodeDeleteMutation.mutateAsync(params)}
+        onConfirm={() => userEpisodeDelete.mutateAsync(params)}
       />
     </Dialog>
   );

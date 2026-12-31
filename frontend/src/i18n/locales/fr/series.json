@@ -28,6 +28,9 @@
     "previous": "Précédent",
     "next": "Suivant"
   },
+  "delete": {
+    "series": "Supprimer cette série ?"
+  },
   "dashboard": {
     "emptySeriesTitle": "Aucune série",
     "emptySeriesDescription": "Ajoute une série pour commencer.",
