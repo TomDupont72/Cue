@@ -55,7 +55,10 @@ export const userService = {
   },
 
   async episodeFeedGet(userId: string, now = new Date()) {
-    const episodesBySeries = await listGroupedEpisodesBySeries(userId, now);
+    const episodesBySeries = await listGroupedEpisodesBySeries(
+      userId,
+      getEpisodeReleaseCutoff(now)
+    );
 
     const upcommingEpisodes = [];
 

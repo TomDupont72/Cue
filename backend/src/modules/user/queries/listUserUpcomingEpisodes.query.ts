@@ -4,6 +4,7 @@ import { prisma } from "@/shared/db/prisma.js";
 import { PrismaTx } from "@/shared/db/prisma.types.js";
 
 export async function listUserUpcomingEpisodes(userId: string, date: Date, db: PrismaTx = prisma) {
+  const today = date.toISOString().slice(0, 10);
   return db.$queryRaw<UserUpcomingEpisodeRow[]>(Prisma.sql`
     SELECT next_episode.*
     FROM (
@@ -17,7 +18,7 @@ export async function listUserUpcomingEpisodes(userId: string, date: Date, db: P
         INNER JOIN "UserSeries" us
         ON us."seriesId" = e."seriesId"
         WHERE us."userId" = ${userId}
-        AND e."airDate" > ${date}
+        AND e."airDate" > ${today}::date
         ORDER BY
         e."seriesId",
         e."airDate",

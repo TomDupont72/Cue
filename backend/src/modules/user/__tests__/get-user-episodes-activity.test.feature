@@ -111,6 +111,21 @@ Feature: GET /api/user/episodes/activity
             | 2026-03-28T23:00:00.000Z | 2               | 55             |
             | 2026-03-29T22:00:00.000Z | 1               | 40             |
 
+    Scenario: Get user episodes activity - First watch after daylight saving time starts
+        Given authentication as "user-3"
+
+        And the database with these user episodes:
+            | userId | episodeId         | watchedAt                |
+            | user-3 | @episodes.first20 | 2026-03-29T22:00:00.000Z |
+
+        When I send a GET request to "/api/user/episodes/activity?timezone=Europe%2FParis"
+
+        Then the response status should be 200
+        And the response array at "activity" should exactly match:
+            | date                     | watchedEpisodes | watchedMinutes |
+            | 2026-03-28T23:00:00.000Z | 0               | 0              |
+            | 2026-03-29T22:00:00.000Z | 1               | 20             |
+
     Scenario: Get user episodes activity - Another user
         Given authentication as "user-2"
 

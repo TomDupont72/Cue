@@ -17,8 +17,7 @@ export async function listUserEpisodesActivity(
   const activityRows = await db.$queryRaw<UserEpisodesActivity[]>(Prisma.sql`
     WITH activity AS (
         SELECT
-        DATE_TRUNC('day', ue."watchedAt" AT TIME ZONE 'UTC', ${timezone})
-            AT TIME ZONE 'UTC' AS date,
+        DATE_TRUNC('day', ue."watchedAt" AT TIME ZONE ${timezone}) AS local_day,
         COUNT(*) AS "watchedEpisodes",
         COALESCE(SUM(e.runtime), 0) AS "watchedMinutes"
         FROM "UserEpisode" ue
@@ -27,12 +26,13 @@ export async function listUserEpisodesActivity(
         ${seriesIds ? Prisma.sql`AND e."seriesId" IN (${Prisma.join(seriesIds)})` : Prisma.empty}
         GROUP BY 1
     )
-    SELECT * FROM activity
+    SELECT local_day AT TIME ZONE ${timezone} AS date, "watchedEpisodes", "watchedMinutes"
+    FROM activity
 
     UNION ALL
 
     SELECT
-        MIN(date) - INTERVAL '1 day' AS date,
+        (MIN(local_day) - INTERVAL '1 day') AT TIME ZONE ${timezone} AS date,
         0 AS "watchedEpisodes",
         0 AS "watchedMinutes"
     FROM activity
