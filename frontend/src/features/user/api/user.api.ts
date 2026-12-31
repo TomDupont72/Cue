@@ -7,6 +7,7 @@ import type {
   UserEpisodesUpcomingGetResponse,
   UserSeasonDeleteResponse,
   UserSeasonPostResponse,
+  UserSeriesDeleteResponse,
   UserSeriesGetResponse,
   UserSeriesPostResponse
 } from "@/features/user/types/user.types";
@@ -20,7 +21,8 @@ import {
   userSeriesPostBodySchema,
   userSeasonPostParamsSchema,
   userSeasonDeleteParamsSchema,
-  userEpisodesActivityGetParamsSchema
+  userEpisodesActivityGetParamsSchema,
+  userSeriesDeleteParamsSchema
 } from "@/features/user/schemas/user.schemas";
 
 export function userSeriesGet(seriesId?: number): Promise<UserSeriesGetResponse> {
@@ -58,6 +60,16 @@ export function userSeriesPost(
     },
     paramsSchema: userSeriesPostParamsSchema,
     bodySchema: userSeriesPostBodySchema
+  });
+}
+
+export function userSeriesDelete(seriesId: number): Promise<UserSeriesDeleteResponse> {
+  return ApiClient("/user/series/:seriesId", {
+    method: "DELETE",
+    params: {
+      seriesId
+    },
+    paramsSchema: userSeriesDeleteParamsSchema
   });
 }
 

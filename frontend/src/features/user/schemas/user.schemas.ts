@@ -12,6 +12,8 @@ export const userSeriesPostBodySchema = z.object({
   isFavorite: z.boolean().optional()
 });
 
+export const userSeriesDeleteParamsSchema = userSeriesPostParamsSchema;
+
 export const userSeasonPostParamsSchema = z.object({
   seriesId: z.number().int().min(1),
   seasonId: z.number().int().min(1)
@@ -37,6 +39,8 @@ export const userEpisodeDeleteParamsSchema = userEpisodePostParamsSchema;
 export type UserSeriesPostParams = z.infer<typeof userSeriesPostParamsSchema>;
 
 export type UserSeriesPostBody = z.infer<typeof userSeriesPostBodySchema>;
+
+export type UserSeriesDeleteParams = z.infer<typeof userSeriesDeleteParamsSchema>;
 
 export type UserSeasonPostParams = z.infer<typeof userSeasonPostParamsSchema>;
 

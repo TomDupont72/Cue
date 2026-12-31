@@ -53,6 +53,8 @@ export type UserSeriesGetResponse = {
 
 export type UserSeriesPostResponse = UserSeriesRow;
 
+export type UserSeriesDeleteResponse = UserSeriesRow;
+
 export type UserDashboardSummaryGetResponse = {
   totalWatchedMinutes: number;
   totalWatchedEpisodes: number;

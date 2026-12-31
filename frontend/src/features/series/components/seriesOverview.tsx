@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { GenreRow } from "@/features/genre/types/genre.types";
@@ -5,6 +6,7 @@ import type { ProviderRow } from "@/features/provider/types/provider.types";
 import type { SeriesRow } from "@/features/series/types/series.types";
 import type { UserSeriesRow } from "@/features/user/types/user.types";
 
+import ConfirmDialog from "@/components/layout/confirmDialog";
 import { Heading } from "@/components/layout/heading";
 import Picture from "@/components/layout/picture";
 import { Text } from "@/components/layout/text";
@@ -16,6 +18,7 @@ import { ProviderCard } from "@/features/provider/components/providerCard";
 import SeriesProductionBadge from "@/features/series/components/seriesProductionBadge";
 import StatusBadge from "@/features/user/components/statusBadge";
 import StatusProgressBar from "@/features/user/components/statusProgressBar";
+import { useUserSeriesDelete } from "@/features/user/hooks/useUserSeriesDelete";
 import { useUserSeriesPostMutation } from "@/features/user/hooks/useUserSeriesPostMutation";
 import { getYear } from "@/lib/utils";
 
@@ -38,6 +41,7 @@ export function SeriesOverview({
   const { t } = useTranslation();
 
   const userSeriesPostMutation = useUserSeriesPostMutation();
+  const userSeriesDelete = useUserSeriesDelete();
 
   const startYear = getYear(series.firstAirDate);
   const endYear = getYear(series.lastAirDate);
@@ -75,9 +79,24 @@ export function SeriesOverview({
 
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-4">
-          <Heading level={1}>
-            {series.name} ({series.originalName})
-          </Heading>
+          <div className="flex justify-between">
+            <Heading level={1}>
+              {series.name} ({series.originalName})
+            </Heading>
+            {userSeries || userSeriesDelete.isPending ? (
+              <ConfirmDialog
+                title={t("series:delete.series")}
+                description={t("common:actions.deleteWarning")}
+                confirmLabel={t("common:actions.delete")}
+                variant="destructive"
+                onConfirm={() => userSeriesDelete.mutateAsync({ seriesId: series.id })}
+              >
+                <Button variant="destructive" size="icon">
+                  <Trash2 />
+                </Button>
+              </ConfirmDialog>
+            ) : null}
+          </div>
           <div className="flex flex-row gap-3">
             <SeriesProductionBadge inProduction={series.inProduction} />
             {userSeries ? <StatusBadge status={userSeries.status} /> : null}
@@ -95,7 +114,7 @@ export function SeriesOverview({
       </CardContent>
 
       <div>
-        {!userSeries ? (
+        {!userSeries && !userSeriesDelete.isPending ? (
           <Button
             variant="secondary"
             className="h-full w-full p-1 rounded-none text-lg"

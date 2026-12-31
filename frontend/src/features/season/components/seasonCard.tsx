@@ -37,7 +37,7 @@ export default function SeasonCard({
   ).length;
 
   const userSeasonPostMutation = useUserSeasonPostMutation();
-  const userSeasonDeleteMutation = useUserSeasonDelete();
+  const userSeasonDelete = useUserSeasonDelete();
   const params = { seriesId, seasonId: season.id };
 
   function handleCheckedChange(checked: boolean) {
@@ -78,7 +78,7 @@ export default function SeasonCard({
           disabled={
             releasedEpisodes.length === 0 ||
             userSeasonPostMutation.isPending ||
-            userSeasonDeleteMutation.isPending
+            userSeasonDelete.isPending
           }
           absolute="right-center"
         />
@@ -103,9 +103,10 @@ export default function SeasonCard({
             ? t("episode:delete.specials")
             : t("episode:delete.season", { number: season.seasonNumber })
         }
+        description={t("common:actions.deleteWarning")}
         confirmLabel={t("common:actions.delete")}
         variant="destructive"
-        onConfirm={() => userSeasonDeleteMutation.mutateAsync(params)}
+        onConfirm={() => userSeasonDelete.mutateAsync(params)}
       />
     </AccordionItem>
   );
