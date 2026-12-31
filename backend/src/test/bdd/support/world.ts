@@ -124,6 +124,7 @@ export class ApiWorld extends World {
     try {
       if (this.currentDate) {
         const currentDate = new Date(this.currentDate);
+        const episodeFeedGet = userService.episodeFeedGet.bind(userService);
         const episodeUpcomingGet = userService.episodeUpcomingGet.bind(userService);
         const episodePost = userService.episodePost.bind(userService);
         const seasonPost = userService.seasonPost.bind(userService);
@@ -132,6 +133,8 @@ export class ApiWorld extends World {
         const reconcileEpisodesAtCurrentDate = seriesService.reconcilePost.bind(seriesService);
         const seriesGet = userService.seriesGet.bind(userService);
 
+        const getFeedAtCurrentDate: typeof userService.episodeFeedGet = (userId) =>
+          episodeFeedGet(userId, currentDate);
         const getEpisodesAtCurrentDate: typeof userService.episodeUpcomingGet = (userId) =>
           episodeUpcomingGet(userId, currentDate);
         const postEpisodeAtCurrentDate: typeof userService.episodePost = (userId, params) =>
@@ -147,6 +150,7 @@ export class ApiWorld extends World {
         const getSeriesAtCurrentDate: typeof userService.seriesGet = (userId, params) =>
           seriesGet(userId, params, currentDate);
 
+        scope.replace(userService, "episodeFeedGet", getFeedAtCurrentDate);
         scope.replace(userService, "episodeUpcomingGet", getEpisodesAtCurrentDate);
         scope.replace(userService, "episodePost", postEpisodeAtCurrentDate);
         scope.replace(userService, "seasonPost", postSeasonAtCurrentDate);

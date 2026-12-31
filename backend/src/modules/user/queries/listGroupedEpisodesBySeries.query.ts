@@ -3,14 +3,14 @@ import { PrismaTx } from "@/shared/db/prisma.types.js";
 
 export async function listGroupedEpisodesBySeries(
   userId: string,
-  date: Date,
+  releaseCutoff: Date,
   db: PrismaTx = prisma
 ) {
   const rows = await db.series.findMany({
     where: { users: { some: { userId, status: { in: ["WATCHING", "DROPPED"] } } } },
     include: {
       episodes: {
-        where: { seasonNumber: { not: 0 }, airDate: { lt: date } },
+        where: { seasonNumber: { not: 0 }, airDate: { lt: releaseCutoff } },
         include: { users: { where: { userId } } },
         orderBy: [{ seasonNumber: "asc" }, { episodeNumber: "asc" }]
       },

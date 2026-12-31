@@ -23,13 +23,14 @@ export async function listUserSeriesWithDetails(
     where: { userId, seriesId }
   });
 
+  const today = date.toISOString().slice(0, 10);
   const timeRows = await db.$queryRaw<
     { seriesId: number; watchedMinutes: bigint; remainingReleasedMinutes: bigint }[]
   >(Prisma.sql`
         SELECT
             us."seriesId",
             COALESCE(SUM(e.runtime) FILTER (WHERE ue."episodeId" IS NOT NULL), 0) AS "watchedMinutes",
-            COALESCE(SUM(e.runtime) FILTER (WHERE ue."episodeId" IS NULL AND e."airDate" <= ${date} AND e."seasonNumber" <> 0), 0) AS "remainingReleasedMinutes"
+            COALESCE(SUM(e.runtime) FILTER (WHERE ue."episodeId" IS NULL AND e."airDate" <= ${today}::date AND e."seasonNumber" <> 0), 0) AS "remainingReleasedMinutes"
         FROM "UserSeries" us
         LEFT JOIN "Episode" e
             ON e."seriesId" = us."seriesId"

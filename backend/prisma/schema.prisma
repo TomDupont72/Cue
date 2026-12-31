@@ -19,8 +19,8 @@ model User {
   emailVerified Boolean @default(false)
   image         String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   sessions Session[]
   accounts Account[]
@@ -33,10 +33,10 @@ model User {
 
 model Session {
   id        String   @id
-  expiresAt DateTime
+  expiresAt DateTime @db.Timestamptz(3)
   token     String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
   ipAddress String?
   userAgent String?
   userId    String
@@ -56,12 +56,12 @@ model Account {
   accessToken           String?
   refreshToken          String?
   idToken               String?
-  accessTokenExpiresAt  DateTime?
-  refreshTokenExpiresAt DateTime?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz(3)
+  refreshTokenExpiresAt DateTime? @db.Timestamptz(3)
   scope                 String?
   password              String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+  createdAt             DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime  @updatedAt @db.Timestamptz(3)
 
   @@index([userId])
   @@map("account")
@@ -71,9 +71,9 @@ model Verification {
   id         String   @id
   identifier String
   value      String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  expiresAt  DateTime @db.Timestamptz(3)
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([identifier])
   @@map("verification")
@@ -83,10 +83,10 @@ model Series {
   id               Int       @id @default(autoincrement())
   adult            Boolean
   backdropPath     String?
-  firstAirDate     DateTime?
+  firstAirDate     DateTime? @db.Date
   tmdbId           Int       @unique
   inProduction     Boolean
-  lastAirDate      DateTime?
+  lastAirDate      DateTime? @db.Date
   name             String
   numberOfEpisodes Int
   numberOfSeasons  Int
@@ -104,14 +104,14 @@ model Series {
   users     UserSeries[]
   providers SeriesProvider[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }
 
 model Season {
   id           Int       @id @default(autoincrement())
   seriesId     Int
-  airDate      DateTime?
+  airDate      DateTime? @db.Date
   name         String
   overview     String?
   tmdbId       Int       @unique
@@ -119,8 +119,8 @@ model Season {
   seasonNumber Int
   voteAverage  Float
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   episodes Episode[]
 
@@ -134,7 +134,7 @@ model Episode {
   id            Int       @id @default(autoincrement())
   seriesId      Int
   seasonId      Int
-  airDate       DateTime?
+  airDate       DateTime? @db.Date
   episodeNumber Int
   name          String
   overview      String?
@@ -148,8 +148,8 @@ model Episode {
   peoples    EpisodePeople[]
   users      UserEpisode[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   series Series @relation(fields: [seriesId], references: [id], onDelete: Cascade)
   season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
@@ -165,8 +165,8 @@ model Genre {
 
   series SeriesGenre[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }
 
 model SeriesGenre {
@@ -189,8 +189,8 @@ model People {
   popularity         Float?
   profilePath        String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   characters Character[]
   series     SeriesPeople[]
@@ -215,8 +215,8 @@ model Network {
 
   series SeriesNetwork[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 }
 
 model SeriesNetwork {
@@ -234,8 +234,8 @@ model Character {
   peopleId Int
   name     String
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   episodes EpisodeCharacter[]
 
@@ -251,8 +251,8 @@ model Provider {
   logoPath        String?
   displayPriority Int
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   series SeriesProvider[]
 }
@@ -295,8 +295,8 @@ model UserSeries {
   isFavorite          Boolean          @default(false)
   watchCount          Int              @default(0)
   watchedEpisodeCount Int              @default(0)
-  addedAt             DateTime         @default(now())
-  lastWatchedAt       DateTime?
+  addedAt             DateTime         @default(now()) @db.Timestamptz(3)
+  lastWatchedAt       DateTime?        @db.Timestamptz(3)
 
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   series Series @relation(fields: [seriesId], references: [id], onDelete: Cascade)
@@ -316,7 +316,7 @@ model UserEpisode {
   userId    String
   episodeId Int
 
-  watchedAt DateTime @default(now())
+  watchedAt DateTime @default(now()) @db.Timestamptz(3)
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   episode Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
