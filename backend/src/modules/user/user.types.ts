@@ -29,6 +29,10 @@ export type UserSeriesUpdate = {
   lastWatchedAt?: Date | null;
 };
 
+export type UserEpisodeUpdate = {
+  watchedAt?: Date;
+};
+
 export type UserUpcomingEpisodeRow = {
   id: number;
   seriesId: number;
