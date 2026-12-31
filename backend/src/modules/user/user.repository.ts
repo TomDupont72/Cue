@@ -1,5 +1,5 @@
 import type { UserEpisodeCreateManyInput } from "@/generated/prisma/models.js";
-import type { UserSeriesUpdate } from "@/modules/user/user.types.js";
+import type { UserEpisodeUpdate, UserSeriesUpdate } from "@/modules/user/user.types.js";
 import type { PrismaTx } from "@/shared/db/prisma.types.js";
 
 import { Prisma, type UserEpisode } from "@/generated/prisma/client.js";
@@ -148,6 +148,10 @@ export const userEpisodeRepository = {
       data: episodes,
       skipDuplicates: true
     });
+  },
+
+  async update(userId: string, episodeId: number, data: UserEpisodeUpdate, db: PrismaTx = prisma) {
+    return db.userEpisode.update({ where: { userId_episodeId: { userId, episodeId } }, data });
   },
 
   async delete(userId: string, episodeId: number, db: PrismaTx = prisma) {

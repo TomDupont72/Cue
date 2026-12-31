@@ -12,6 +12,8 @@ import { userEpisodeRowSchema, userSeriesRowSchema } from "@/modules/user/user.d
 
 export const userEpisodePostResponseSchema = userEpisodeRowSchema;
 
+export const userEpisodePatchResponseSchema = userEpisodeRowSchema;
+
 export const userEpisodeDeleteResponseSchema = userEpisodeRowSchema;
 
 export const userSeasonPostResponseSchema = z.array(userEpisodeRowSchema);
@@ -98,6 +100,10 @@ export const userEpisodePostParamsSchema = z.object({
 
 export type UserEpisodePostParams = z.infer<typeof userEpisodePostParamsSchema>;
 
+export const userEpisodePatchParamsSchema = userEpisodePostParamsSchema;
+
+export type UserEpisodePatchParams = z.infer<typeof userEpisodePatchParamsSchema>;
+
 export const userEpisodeDeleteParamsSchema = userEpisodePostParamsSchema;
 
 export type UserEpisodeDeleteParams = z.infer<typeof userEpisodeDeleteParamsSchema>;
@@ -160,3 +166,12 @@ export const userSeriesPatchBodySchema = z
   .refine((body) => Object.keys(body).length > 0);
 
 export type UserSeriesPatchBody = z.infer<typeof userSeriesPatchBodySchema>;
+
+export const userEpisodePatchBodySchema = z
+  .object({
+    watchedAt: z.iso.datetime({ offset: true }).pipe(z.coerce.date())
+  })
+  .partial()
+  .refine((body) => Object.keys(body).length > 0);
+
+export type UserEpisodePatchBody = z.infer<typeof userEpisodePatchBodySchema>;

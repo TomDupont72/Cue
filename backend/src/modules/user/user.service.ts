@@ -20,7 +20,9 @@ import {
   UserEpisodesActivityGetParams,
   UserSeriesPatchParams,
   UserSeriesPatchBody,
-  UserSeriesDeleteParams
+  UserSeriesDeleteParams,
+  UserEpisodePatchParams,
+  UserEpisodePatchBody
 } from "@/modules/user/user.schemas.js";
 import { prisma } from "@/shared/db/prisma.js";
 import { notFound } from "@/shared/errors/errors.helpers.js";
@@ -182,6 +184,38 @@ export const userService = {
       }
 
       return userEpisodeRepository.requireByEpisodeId(userId, episodeId, tx);
+    });
+  },
+
+  async episodePatch(userId: string, params: UserEpisodePatchParams, body: UserEpisodePatchBody) {
+    const { seriesId, episodeId } = params;
+    const { watchedAt } = body;
+
+    return prisma.$transaction(async (tx) => {
+      await userSeriesRepository.requireBySeriesId(userId, seriesId, tx);
+      await userEpisodeRepository.requireByEpisodeId(userId, episodeId, tx);
+      await episodeRepository.requireById(episodeId, seriesId, tx);
+
+      const updatedEpisode = await userEpisodeRepository.update(
+        userId,
+        episodeId,
+        { watchedAt },
+        tx
+      );
+      const updatedLastWatchedAt = await userEpisodeRepository.getLastWatchedAtBySeriesId(
+        userId,
+        seriesId,
+        tx
+      );
+
+      await userSeriesRepository.update(
+        userId,
+        seriesId,
+        { lastWatchedAt: updatedLastWatchedAt },
+        tx
+      );
+
+      return updatedEpisode;
     });
   },
 

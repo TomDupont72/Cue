@@ -2,6 +2,8 @@ import { FastifyReply, FastifyRequest } from "fastify";
 
 import {
   UserEpisodeDeleteParams,
+  UserEpisodePatchBody,
+  UserEpisodePatchParams,
   UserEpisodePostParams,
   UserEpisodesActivityGetParams,
   UserSeasonDeleteParams,
@@ -51,6 +53,15 @@ export const userSeriesController = {
 export const userEpisodeController = {
   async post(request: FastifyRequest<{ Params: UserEpisodePostParams }>, reply: FastifyReply) {
     const result = await userService.episodePost(request.user.id, request.params);
+
+    return reply.send(result);
+  },
+
+  async patch(
+    request: FastifyRequest<{ Params: UserEpisodePatchParams; Body: UserEpisodePatchBody }>,
+    reply: FastifyReply
+  ) {
+    const result = await userService.episodePatch(request.user.id, request.params, request.body);
 
     return reply.send(result);
   },
