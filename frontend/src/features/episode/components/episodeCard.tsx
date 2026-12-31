@@ -150,7 +150,7 @@ export default function EpisodeCard({
         onOpenChange={setConfirmOpen}
         title={t("episode:delete.episode")}
         description={episode.name}
-        confirmLabel={t("common:actions.remove")}
+        confirmLabel={t("common:actions.delete")}
         variant="destructive"
         onConfirm={() => userEpisodeDeleteMutation.mutateAsync(params)}
       />

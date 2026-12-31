@@ -103,7 +103,7 @@ export default function SeasonCard({
             ? t("episode:delete.specials")
             : t("episode:delete.season", { number: season.seasonNumber })
         }
-        confirmLabel={t("common:actions.remove")}
+        confirmLabel={t("common:actions.delete")}
         variant="destructive"
         onConfirm={() => userSeasonDeleteMutation.mutateAsync(params)}
       />

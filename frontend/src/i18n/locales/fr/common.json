@@ -33,7 +33,7 @@
   "actions": {
     "cancel": "Annuler",
     "confirm": "Confirmer",
-    "remove": "Retirer",
+    "delete": "Supprimer",
     "filterMySeries": "Filtrer mes séries",
     "apply": "Appliquer"
   }
