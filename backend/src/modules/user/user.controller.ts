@@ -6,6 +6,7 @@ import {
   UserEpisodesActivityGetParams,
   UserSeasonDeleteParams,
   UserSeasonPostParams,
+  UserSeriesDeleteParams,
   UserSeriesGetParams,
   UserSeriesPatchBody,
   UserSeriesPatchParams,
@@ -36,6 +37,12 @@ export const userSeriesController = {
     reply: FastifyReply
   ) {
     const result = await userService.seriesPatch(request.user.id, request.params, request.body);
+
+    return reply.send(result);
+  },
+
+  async delete(request: FastifyRequest<{ Params: UserSeriesDeleteParams }>, reply: FastifyReply) {
+    const result = await userService.seriesDelete(request.user.id, request.params);
 
     return reply.send(result);
   }

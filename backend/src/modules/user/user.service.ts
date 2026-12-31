@@ -19,7 +19,8 @@ import {
   UserSeriesReconcilePostParams,
   UserEpisodesActivityGetParams,
   UserSeriesPatchParams,
-  UserSeriesPatchBody
+  UserSeriesPatchBody,
+  UserSeriesDeleteParams
 } from "@/modules/user/user.schemas.js";
 import { prisma } from "@/shared/db/prisma.js";
 import { notFound } from "@/shared/errors/errors.helpers.js";
@@ -125,6 +126,17 @@ export const userService = {
     await userSeriesRepository.requireBySeriesId(userId, params.seriesId);
 
     return userSeriesRepository.update(userId, params.seriesId, body);
+  },
+
+  async seriesDelete(userId: string, params: UserSeriesDeleteParams) {
+    const { seriesId } = params;
+
+    return prisma.$transaction(async (tx) => {
+      await userSeriesRepository.requireBySeriesId(userId, seriesId, tx);
+      await userEpisodeRepository.deleteBySeriesId(userId, seriesId, tx);
+
+      return userSeriesRepository.delete(userId, seriesId, tx);
+    });
   },
 
   async episodePost(userId: string, params: UserEpisodePostParams, now = new Date()) {

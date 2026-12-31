@@ -44,6 +44,10 @@ export const userSeriesRepository = {
     });
   },
 
+  async delete(userId: string, seriesId: number, db: PrismaTx = prisma) {
+    return db.userSeries.delete({ where: { userId_seriesId: { userId, seriesId } } });
+  },
+
   async updateProgress(
     userId: string,
     seriesId: number,
@@ -148,6 +152,10 @@ export const userEpisodeRepository = {
 
   async delete(userId: string, episodeId: number, db: PrismaTx = prisma) {
     return db.userEpisode.delete({ where: { userId_episodeId: { userId, episodeId } } });
+  },
+
+  async deleteBySeriesId(userId: string, seriesId: number, db: PrismaTx = prisma) {
+    return db.userEpisode.deleteMany({ where: { userId, episode: { seriesId } } });
   },
 
   async deleteMany(userId: string, episodeIds: number[], db: PrismaTx = prisma) {

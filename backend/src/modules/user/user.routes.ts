@@ -31,7 +31,9 @@ import {
   userEpisodesActivityGetParamsSchema,
   userSeriesPatchBodySchema,
   userSeriesPatchResponseSchema,
-  userSeriesPatchParamsSchema
+  userSeriesPatchParamsSchema,
+  userSeriesDeleteResponseSchema,
+  userSeriesDeleteParamsSchema
 } from "@/modules/user/user.schemas.js";
 import { Tags } from "@/shared/enums/tags.js";
 import { AppFastifyInstance } from "@/shared/types/fastify.js";
@@ -84,6 +86,18 @@ export async function userRoutes(app: AppFastifyInstance) {
       }
     },
     handler: userSeriesController.patch
+  });
+
+  app.delete("/series/:seriesId", {
+    preHandler: [app.requireAuth],
+    schema: {
+      tags: [Tags.USER],
+      params: userSeriesDeleteParamsSchema,
+      response: {
+        200: userSeriesDeleteResponseSchema
+      }
+    },
+    handler: userSeriesController.delete
   });
 
   app.get("/episodes/activity", {
