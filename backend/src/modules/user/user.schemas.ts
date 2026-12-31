@@ -34,6 +34,8 @@ export const userSeriesPostResponseSchema = userSeriesRowSchema;
 
 export const userSeriesPatchResponseSchema = userSeriesPostResponseSchema;
 
+export const userSeriesDeleteResponseSchema = userSeriesPostResponseSchema;
+
 export const userDashboardSummaryGetResponseSchema = z.object({
   totalWatchedMinutes: z.number().int().nonnegative(),
   totalWatchedEpisodes: z.number().int().nonnegative(),
@@ -126,6 +128,10 @@ export type UserSeriesPostParams = z.infer<typeof userSeriesPostParamsSchema>;
 export const userSeriesPatchParamsSchema = userSeriesPostParamsSchema;
 
 export type UserSeriesPatchParams = z.infer<typeof userSeriesPatchParamsSchema>;
+
+export const userSeriesDeleteParamsSchema = userSeriesPostParamsSchema;
+
+export type UserSeriesDeleteParams = z.infer<typeof userSeriesDeleteParamsSchema>;
 
 export const userSeriesReconcilePostParamsSchema = z.object({
   userId: z.string().min(1)
