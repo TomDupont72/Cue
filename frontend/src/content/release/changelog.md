@@ -6,6 +6,20 @@ _Les dernières fonctionnalités, améliorations et corrections apportées à Cu
 
 ---
 
+## [1.5.0] · _1 janvier 2027_
+
+### Ajouts
+
+- Ajout d'un bouton pour supprimer une série.
+- Ajout d'un bouton pour modifier la date de visionnage d'un épisode.
+- Ajout d'une confirmation pour les suppressions.
+
+### Corrections
+
+- Correction des erreurs 429 dans la page d'une série.
+
+---
+
 ## [1.4.0] · _16 novembre 2026_
 
 ### Ajouts
