@@ -61,6 +61,6 @@ export type SeriesDisplaySeries = Optional<
 
 export type SeriesDetailsEpisode = EpisodeRow;
 
-export type SeriesDetailsUserEpisode = Pick<UserEpisodeRow, "episodeId">;
+export type SeriesDetailsUserEpisode = Pick<UserEpisodeRow, "episodeId" | "watchedAt">;
 
 export type SeriesDetailsSeason = Pick<SeasonRow, "id" | "seasonNumber">;

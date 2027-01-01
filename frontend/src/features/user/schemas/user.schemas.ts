@@ -34,6 +34,12 @@ export const userEpisodePostParamsSchema = z.object({
   episodeId: z.number().int().min(1)
 });
 
+export const userEpisodePatchParamsSchema = userEpisodePostParamsSchema;
+
+export const userEpisodePatchBodySchema = z.object({
+  watchedAt: z.string()
+});
+
 export const userEpisodeDeleteParamsSchema = userEpisodePostParamsSchema;
 
 export type UserSeriesPostParams = z.infer<typeof userSeriesPostParamsSchema>;
@@ -49,5 +55,9 @@ export type UserSeasonDeleteParams = z.infer<typeof userSeasonDeleteParamsSchema
 export type UserEpisodesActivityGetParams = z.infer<typeof userEpisodesActivityGetParamsSchema>;
 
 export type UserEpisodePostParams = z.infer<typeof userEpisodePostParamsSchema>;
+
+export type UserEpisodePatchParams = z.infer<typeof userEpisodePatchParamsSchema>;
+
+export type UserEpisodePatchBody = z.infer<typeof userEpisodePatchBodySchema>;
 
 export type UserEpisodeDeleteParams = z.infer<typeof userEpisodeDeleteParamsSchema>;

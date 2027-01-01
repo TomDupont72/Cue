@@ -17,24 +17,15 @@ type SeasonCardProps = {
   season: SeasonCardSeason;
   backdropPath: string | null;
   episodes: SeasonCardEpisode[];
-  watchedEpisodeIds: Set<number>;
 };
 
-export default function SeasonCard({
-  seriesId,
-  season,
-  backdropPath,
-  episodes,
-  watchedEpisodeIds
-}: SeasonCardProps) {
+export default function SeasonCard({ seriesId, season, backdropPath, episodes }: SeasonCardProps) {
   const { t } = useTranslation();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const now = new Date();
   const releasedEpisodes = episodes.filter((episode) => isEpisodeReleased(episode.airDate, now));
-  const watchedCount = releasedEpisodes.filter((episode) =>
-    watchedEpisodeIds.has(episode.id)
-  ).length;
+  const watchedCount = releasedEpisodes.filter((episode) => episode.watchedAt).length;
 
   const userSeasonPostMutation = useUserSeasonPostMutation();
   const userSeasonDelete = useUserSeasonDelete();
@@ -90,7 +81,8 @@ export default function SeasonCard({
             key={episode.id}
             series={{ id: seriesId, backdropPath }}
             episode={episode}
-            isWatched={watchedEpisodeIds.has(episode.id)}
+            isWatched={episode.watchedAt !== null}
+            watchedAt={episode.watchedAt}
           />
         ))}
       </AccordionContent>

@@ -35,6 +35,8 @@ export type UserSeriesRow = {
 
 export type UserEpisodePostResponse = UserEpisodeRow;
 
+export type UserEpisodePatchResponse = UserEpisodeRow;
+
 export type UserEpisodeDeleteResponse = UserEpisodeRow;
 
 export type UserSeasonPostResponse = UserEpisodeRow[];

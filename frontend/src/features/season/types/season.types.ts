@@ -34,4 +34,6 @@ export type SeasonCardEpisode = Pick<
   | "stillPath"
   | "overview"
   | "runtime"
->;
+> & {
+  watchedAt: string | null;
+};
