@@ -1,20 +1,32 @@
 import { z } from "zod";
 
+import i18n from "@/i18n";
+
+const email = z.email({ error: () => i18n.t("user:auth.errors.invalidEmail") });
+
 export const signInSchema = z.object({
-  email: z.email("Saisis une adresse email valide."),
-  password: z.string().min(1, "Saisis ton mot de passe.")
+  email,
+  password: z.string().min(1, { error: () => i18n.t("user:auth.errors.passwordRequired") })
 });
 
 export const signUpSchema = z
   .object({
-    name: z.string().trim().min(2, "Le nom doit contenir au moins 2 caractères."),
-    email: z.email("Saisis une adresse email valide."),
-    password: z.string().min(8, "Le mot de passe doit contenir au moins 8 caractères."),
+    name: z
+      .string()
+      .trim()
+      .min(2, {
+        error: (issue) => i18n.t("user:auth.errors.nameTooShort", { count: Number(issue.minimum) })
+      }),
+    email,
+    password: z.string().min(8, {
+      error: (issue) =>
+        i18n.t("user:auth.errors.passwordTooShort", { count: Number(issue.minimum) })
+    }),
     passwordConfirmation: z.string()
   })
   .refine(({ password, passwordConfirmation }) => password === passwordConfirmation, {
     path: ["passwordConfirmation"],
-    message: "Les mots de passe ne correspondent pas."
+    error: () => i18n.t("user:auth.errors.passwordMismatch")
   });
 
 export type SignInInput = z.infer<typeof signInSchema>;

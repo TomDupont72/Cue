@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   signInSchema,
@@ -22,16 +23,33 @@ const initialSignUp: SignUpInput = {
   passwordConfirmation: ""
 };
 
-function firstValidationError(error: { issues: { message: string }[] }): string {
-  return error.issues[0]?.message ?? "Le formulaire est invalide.";
-}
-
 export function useAuthForm() {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<AuthMode>("sign-in");
   const [signInValues, setSignInValues] = useState(initialSignIn);
   const [signUpValues, setSignUpValues] = useState(initialSignUp);
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+
+  function getAuthError(
+    error: { code?: string; status: number; message?: string },
+    fallback: string
+  ) {
+    if (error.status === 429) return t("errors:429Error");
+    if (error.status >= 500) return t("errors:500Error");
+
+    switch (error.code) {
+      case "INVALID_EMAIL_OR_PASSWORD":
+        return t("user:auth.errors.invalidCredentials");
+      case "INVALID_EMAIL":
+        return t("user:auth.errors.invalidEmail");
+      case "USER_ALREADY_EXISTS":
+      case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
+        return t("user:auth.errors.accountExists");
+      default:
+        return error.message ?? fallback;
+    }
+  }
 
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
@@ -45,7 +63,7 @@ export function useAuthForm() {
     const parsed = signInSchema.safeParse(signInValues);
 
     if (!parsed.success) {
-      setError(firstValidationError(parsed.error));
+      setError(parsed.error.issues[0]?.message ?? t("user:auth.errors.invalidForm"));
       return;
     }
 
@@ -55,10 +73,10 @@ export function useAuthForm() {
       const result = await authClient.signIn.email(parsed.data);
 
       if (result.error) {
-        setError(result.error.message ?? "Email ou mot de passe incorrect.");
+        setError(getAuthError(result.error, t("user:auth.errors.invalidCredentials")));
       }
     } catch {
-      setError("Impossible de joindre le serveur. Réessaie dans quelques instants.");
+      setError(t("errors:network"));
     } finally {
       setIsPending(false);
     }
@@ -71,7 +89,7 @@ export function useAuthForm() {
     const parsed = signUpSchema.safeParse(signUpValues);
 
     if (!parsed.success) {
-      setError(firstValidationError(parsed.error));
+      setError(parsed.error.issues[0]?.message ?? t("user:auth.errors.invalidForm"));
       return;
     }
 
@@ -85,10 +103,10 @@ export function useAuthForm() {
       });
 
       if (result.error) {
-        setError(result.error.message ?? "Impossible de créer ce compte.");
+        setError(getAuthError(result.error, t("user:auth.errors.registrationFailed")));
       }
     } catch {
-      setError("Impossible de joindre le serveur. Réessaie dans quelques instants.");
+      setError(t("errors:network"));
     } finally {
       setIsPending(false);
     }

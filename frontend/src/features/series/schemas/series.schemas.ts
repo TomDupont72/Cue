@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import i18n from "@/i18n";
+
 export const SERIES_SEARCH_QUERY_MIN_LENGTH = 2;
 export const SERIES_SEARCH_QUERY_MAX_LENGTH = 100;
 
@@ -11,11 +13,12 @@ const positiveIntegerSchema = z
 export const seriesSearchQuerySchema = z
   .string()
   .trim()
-  .min(
-    SERIES_SEARCH_QUERY_MIN_LENGTH,
-    `La recherche doit contenir au moins ${SERIES_SEARCH_QUERY_MIN_LENGTH} caractères`
-  )
-  .max(SERIES_SEARCH_QUERY_MAX_LENGTH, "La recherche est trop longue");
+  .min(SERIES_SEARCH_QUERY_MIN_LENGTH, {
+    error: () => i18n.t("series:search.minQueryLength", { count: SERIES_SEARCH_QUERY_MIN_LENGTH })
+  })
+  .max(SERIES_SEARCH_QUERY_MAX_LENGTH, {
+    error: () => i18n.t("series:search.maxQueryLength", { count: SERIES_SEARCH_QUERY_MAX_LENGTH })
+  });
 
 export const seriesSearchPageSchema = positiveIntegerSchema.default(1);
 

@@ -1,6 +1,7 @@
 import type { Key } from "react";
 
 import { ListFilterIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,7 @@ export function GroupDropdownMultiMenu<T>({
   searchPlaceholder,
   emptyLabel
 }: GroupDropdownMultiMenuProps<T>) {
+  const { t } = useTranslation();
   const selectedLabels = value.map(itemToStringLabel);
   const selectedLabel = selectedLabels[0] ?? allLabel;
 
@@ -66,7 +68,7 @@ export function GroupDropdownMultiMenu<T>({
         {value.length > 0 ? (
           <div className="flex justify-end px-1 pt-1">
             <Button variant="ghost" size="sm" onClick={() => onValueChange([])}>
-              Tout effacer
+              {t("common:actions.clearAll")}
             </Button>
           </div>
         ) : null}

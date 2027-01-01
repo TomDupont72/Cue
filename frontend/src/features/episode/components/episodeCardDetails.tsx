@@ -80,10 +80,13 @@ export default function EpisodeCardDetails({
           <Heading level={5} full={false}>
             {episode.seasonNumber === 0
               ? t("episode:specialEpisodeNumber", { number: episode.episodeNumber })
-              : `${t("episode:seasonNumber", { number: episode.seasonNumber })} • ${t("episode:episodeNumber", { number: episode.episodeNumber })}`}
+              : t("episode:fullNumber", {
+                  season: episode.seasonNumber,
+                  episode: episode.episodeNumber
+                })}
           </Heading>
           <Text variant="muted">
-            {episode.runtime !== 0 ? durationToString(episode.runtime) : null}
+            {episode.runtime !== 0 ? durationToString(episode.runtime, t) : null}
           </Text>
         </div>
       </DialogHeader>

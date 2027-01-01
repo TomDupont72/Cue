@@ -45,7 +45,7 @@ export default function UserEpisodesDataAreaChart({
   onPeriodChange,
   onSeriesIdsChange
 }: UserEpisodesDataAreaChartProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const activity = episodesActivity.map((item) => ({
     ...item,
@@ -171,14 +171,14 @@ export default function UserEpisodesDataAreaChart({
                 <ChartTooltipContent
                   valueFormatter={
                     metric === "watchedMinutes"
-                      ? (value) => durationToString(Number(value))
+                      ? (value) => durationToString(Number(value), t)
                       : undefined
                   }
                   labelFormatter={(_, payload) => {
                     const timestamp = payload[0]?.payload?.timestamp;
 
                     return typeof timestamp === "number"
-                      ? displayDate(timestamp, "fr-FR", "daily")
+                      ? displayDate(timestamp, i18n.language, "daily")
                       : "";
                   }}
                 />
@@ -192,7 +192,7 @@ export default function UserEpisodesDataAreaChart({
               domain={["dataMin", "dataMax"]}
               ticks={timeAxis.ticks}
               interval={0}
-              tickFormatter={(timestamp) => displayDate(timestamp, "fr-FR", timeAxis.format)}
+              tickFormatter={(timestamp) => displayDate(timestamp, i18n.language, timeAxis.format)}
             />
             <YAxis hide domain={yDomain} />
             <Area

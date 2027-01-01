@@ -1,3 +1,5 @@
+import type { TFunction } from "i18next";
+
 export function splitWatchedDuration(totalMinutes: number) {
   return [
     Math.floor(totalMinutes / 43_200),
@@ -7,23 +9,23 @@ export function splitWatchedDuration(totalMinutes: number) {
   ] as const;
 }
 
-export function durationToString(totalMinutes: number) {
+export function durationToString(totalMinutes: number, t: TFunction) {
   const [months, days, hours, minutes] = splitWatchedDuration(totalMinutes);
   const durationParts: string[] = [];
 
   if (months > 0) {
-    durationParts.push(`${months} m`);
+    durationParts.push(t("common:duration.month", { count: months }));
   }
 
   if (months > 0 || days > 0) {
-    durationParts.push(`${days} j`);
+    durationParts.push(t("common:duration.day", { count: days }));
   }
 
   if (months > 0 || days > 0 || hours > 0) {
-    durationParts.push(`${hours} h`);
+    durationParts.push(t("common:duration.hour", { count: hours }));
   }
 
-  durationParts.push(`${minutes} min`);
+  durationParts.push(t("common:duration.minute", { count: minutes }));
 
   return durationParts.join(" ");
 }

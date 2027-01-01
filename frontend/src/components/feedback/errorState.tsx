@@ -16,12 +16,10 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
 
   function getErrorMessage(error: unknown): string {
     if (isApiError(error)) {
-      if (error.status in [401, 404, 500]) {
-        return t(`errors:${error.status}Error`);
-      }
-
-      return error.message;
+      return t(`errors:${error.status}Error`, { defaultValue: error.message });
     }
+
+    if (typeof error === "string") return error;
 
     if (error instanceof Error) {
       return error.message;
@@ -39,7 +37,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
         action={
           onRetry ? (
             <Button type="button" variant="outline" onClick={onRetry}>
-              Réessayer
+              {t("common:actions.retry")}
             </Button>
           ) : undefined
         }

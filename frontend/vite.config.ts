@@ -4,6 +4,9 @@ import path from "node:path";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+// eslint-disable-next-line path/only-absolute-imports -- Vite creates the @ alias after loading this config.
+import common from "./src/i18n/locales/fr/common.json" with { type: "json" };
+
 const themeColor = "#08060d";
 
 // https://vite.dev/config/
@@ -11,15 +14,23 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: "cue-page-metadata",
+      transformIndexHtml: () => [
+        { tag: "title", children: common.app.name },
+        { tag: "meta", attrs: { name: "description", content: common.app.description } },
+        { tag: "meta", attrs: { name: "apple-mobile-web-app-title", content: common.app.name } }
+      ]
+    },
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico"],
       includeManifestIcons: false,
       manifest: {
         id: "/",
-        name: "Cue",
-        short_name: "Cue",
-        description: "Suivez vos séries et vos épisodes.",
+        name: common.app.name,
+        short_name: common.app.name,
+        description: common.app.shortDescription,
         lang: "fr",
         start_url: "/",
         scope: "/",

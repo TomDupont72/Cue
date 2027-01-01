@@ -25,8 +25,8 @@
     "result_other": "{{count}} résultats",
     "queryTooShort": "Recherche trop courte",
     "minQueryLength": "La recherche doit faire au moins {{count}} caractères.",
-    "previous": "Précédent",
-    "next": "Suivant"
+    "queryTooLong": "Recherche trop longue",
+    "maxQueryLength": "La recherche doit faire au maximum {{count}} caractères."
   },
   "delete": {
     "series": "Supprimer cette série ?"

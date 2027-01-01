@@ -8,7 +8,10 @@ import Paginator from "@/components/layout/paginator";
 import { Text } from "@/components/layout/text";
 import SeriesDisplay from "@/features/series/components/seriesDisplay";
 import { useSeriesSearch } from "@/features/series/hooks/useSeriesSearch";
-import { SERIES_SEARCH_QUERY_MIN_LENGTH } from "@/features/series/schemas/series.schemas";
+import {
+  SERIES_SEARCH_QUERY_MAX_LENGTH,
+  SERIES_SEARCH_QUERY_MIN_LENGTH
+} from "@/features/series/schemas/series.schemas";
 
 type SeriesSearchResultsProps = {
   query: string;
@@ -32,11 +35,16 @@ export function SeriesSearchResults({ query, page, onPageChange }: SeriesSearchR
   }
 
   if (!seriesQuery.isEnabled) {
+    const tooLong = query.length > SERIES_SEARCH_QUERY_MAX_LENGTH;
     return (
       <EmptyState
         icon={<Search className="size-8" />}
-        title={t("series:search.queryTooShort")}
-        description={t("series:search.minQueryLength", { count: SERIES_SEARCH_QUERY_MIN_LENGTH })}
+        title={tooLong ? t("series:search.queryTooLong") : t("series:search.queryTooShort")}
+        description={
+          tooLong
+            ? t("series:search.maxQueryLength", { count: SERIES_SEARCH_QUERY_MAX_LENGTH })
+            : t("series:search.minQueryLength", { count: SERIES_SEARCH_QUERY_MIN_LENGTH })
+        }
       />
     );
   }
