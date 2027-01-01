@@ -60,7 +60,7 @@ export function NavigationHeaderMobile() {
             variant="ghost"
             size="icon"
             className="md:hidden"
-            aria-label="Ouvrir la navigation"
+            aria-label={t("common:navigation.open")}
           >
             <Menu className="size-5" />
           </Button>

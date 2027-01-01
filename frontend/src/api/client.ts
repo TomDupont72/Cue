@@ -183,10 +183,7 @@ export async function ApiClient<
       response.status === 401 ? await handleUnauthorizedResponse() : undefined;
 
     throw new ApiError(
-      errorData.message ??
-        `${i18n.t("invalidRequest", {
-          ns: "errors"
-        })} : ${response.status}`,
+      errorData.message ?? i18n.t("errors:invalidRequestWithStatus", { status: response.status }),
 
       response.status,
       errorData.code,

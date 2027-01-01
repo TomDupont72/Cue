@@ -136,7 +136,7 @@ export default function UserSeriesDataPieChart({
                   hideLabel
                   valueFormatter={
                     metric === "watchedMinutes"
-                      ? (value) => durationToString(Number(value))
+                      ? (value) => durationToString(Number(value), t)
                       : undefined
                   }
                 />

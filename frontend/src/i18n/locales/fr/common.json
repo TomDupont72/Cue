@@ -6,10 +6,19 @@
     "minutes": "Minutes",
     "invalidTime": "Cette heure n’existe pas à cette date.",
     "unknown": "Date inconnue",
-    "lastUpdate": "Dernière mise à jour"
+    "lastUpdate": "Dernière mise à jour : {{date}}"
+  },
+  "duration": {
+    "month": "{{count}} m",
+    "day": "{{count}} j",
+    "hour": "{{count}} h",
+    "minute": "{{count}} min"
   },
   "navigation": {
     "title": "Navigation",
+    "home": "Accueil Cue",
+    "open": "Ouvrir la navigation",
+    "openUserMenu": "Ouvrir le menu utilisateur",
     "dashboard": "Dashboard",
     "watch": "À voir",
     "upcoming": "À venir",
@@ -21,10 +30,23 @@
     "credits": "Crédits",
     "changelog": "Nouveautés"
   },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "goToPrevious": "Aller à la page précédente",
+    "goToNext": "Aller à la page suivante",
+    "more": "Plus de pages"
+  },
   "app": {
+    "name": "Cue",
+    "description": "Suivez vos séries et vos épisodes avec Cue.",
+    "shortDescription": "Suivez vos séries et vos épisodes.",
     "install": "Installer l'application"
   },
   "labels": {
+    "loading": "Chargement",
+    "unknownInitials": "NA",
     "by": "Par",
     "filters": "Filtres",
     "groupedSelection": "Sélection groupée",
@@ -36,6 +58,9 @@
     "title": "Confirmer cette action ?"
   },
   "actions": {
+    "clearAll": "Tout effacer",
+    "close": "Fermer",
+    "retry": "Réessayer",
     "cancel": "Annuler",
     "confirm": "Confirmer",
     "delete": "Supprimer",

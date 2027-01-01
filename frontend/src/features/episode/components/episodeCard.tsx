@@ -80,7 +80,10 @@ export default function EpisodeCard({
             {episode.seasonNumber !== 0 ? (
               <>
                 <Heading level={2} className="truncate">
-                  S{episode.seasonNumber} | E{episode.episodeNumber}
+                  {t("episode:shortNumber", {
+                    season: episode.seasonNumber,
+                    episode: episode.episodeNumber
+                  })}
                 </Heading>
 
                 <Text variant="small" className="truncate">

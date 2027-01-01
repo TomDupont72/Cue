@@ -1,5 +1,6 @@
 {
   "upcoming": {
+    "title": "Épisodes à venir",
     "emptyEpisodesTitle": "Aucun épisode à venir",
     "emptyEpisodesDescription": "Cette page affiche les sorties futures."
   },
@@ -12,8 +13,8 @@
     "season": "Supprimer tous les épisodes de la saison {{number}} ?",
     "specials": "Supprimer tous les épisodes spéciaux ?"
   },
-  "seasonNumber": "Saison {{number}}",
-  "episodeNumber": "Épisode {{number}}",
+  "shortNumber": "S{{season}} | E{{episode}}",
+  "fullNumber": "Saison {{season}} • Épisode {{episode}}",
   "specialEpisodeNumber": "Épisode spécial {{number}}",
   "special": "Spécial",
   "day_one": "{{count}} Jour",

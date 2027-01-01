@@ -18,9 +18,7 @@ import { authClient } from "@/lib/authClient";
 import { queryClient } from "@/lib/queryClient";
 import { invalidateSessionGeneration } from "@/lib/sessionGeneration";
 
-function getInitials(name: string | undefined): string {
-  if (!name) return "NA";
-
+function getInitials(name: string): string {
   return name
     .split(/\s+/)
     .slice(0, 2)
@@ -50,8 +48,8 @@ export default function Header() {
     <header className="border-b border-border bg-background">
       <Container className="flex h-16 items-center justify-between">
         <div className="flex items-center gap-5">
-          <Link to="/dashboard" aria-label="Accueil Cue">
-            <img src={cueLogo} alt="Cue" className="h-8 w-auto" />
+          <Link to="/dashboard" aria-label={t("common:navigation.home")}>
+            <img src={cueLogo} alt={t("common:app.name")} className="h-8 w-auto" />
           </Link>
 
           <NavigationHeader />
@@ -66,11 +64,13 @@ export default function Header() {
                   variant="ghost"
                   size="icon"
                   className="rounded-full"
-                  aria-label="Ouvrir le menu utilisateur"
+                  aria-label={t("common:navigation.openUserMenu")}
                 >
                   <Avatar className="size-8">
                     {user?.image && <AvatarImage src={user.image} alt="" />}
-                    <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
+                    <AvatarFallback>
+                      {user?.name ? getInitials(user.name) : t("common:labels.unknownInitials")}
+                    </AvatarFallback>
                   </Avatar>
                 </Button>
               }

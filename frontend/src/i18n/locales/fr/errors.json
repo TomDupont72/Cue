@@ -1,9 +1,13 @@
 {
   "401Error": "Tu dois être connecté pour effectuer cette action.",
   "404Error": "La ressource demandée est introuvable.",
+  "429Error": "Trop de requêtes. Réessaie dans quelques instants.",
   "500Error": "Une erreur est survenue sur le serveur.",
+  "network": "Impossible de joindre le serveur. Réessaie dans quelques instants.",
+  "sessionChanged": "La session a changé. Réessaie cette action.",
   "genericError": "Une erreur inattendue est survenue.",
   "unableFetch": "Impossible de charger les données",
   "invalidRequest": "Requête invalide",
+  "invalidRequestWithStatus": "Requête invalide : {{status}}",
   "invalidParameters": "Les paramètres envoyés sont invalides."
 }

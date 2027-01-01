@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-query";
 
 import { isSessionExpiredApiError } from "@/api/errors";
+import i18n from "@/i18n";
 import { getSessionGeneration, isCurrentSessionGeneration } from "@/lib/sessionGeneration";
 
 type MutationVariables<TParams, TBody> = [TParams] extends [void]
@@ -69,7 +70,7 @@ export function useOptimisticMutation<
     ...options,
     mutationFn: ({ variables, sessionGeneration }) => {
       if (!isCurrentSessionGeneration(sessionGeneration)) {
-        throw new Error("The session changed before the mutation could run");
+        throw new Error(i18n.t("errors:sessionChanged"));
       }
 
       return mutationFn(...variables);

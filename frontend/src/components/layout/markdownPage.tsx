@@ -43,11 +43,7 @@ export function MarkdownPage({ markdown }: MarkdownPageProps) {
       <PageContainer className="gap-4">
         {data.title && <Heading level={1}>{data.title}</Heading>}
 
-        {data.updatedAt && (
-          <Text>
-            {t("common:date.lastUpdate")} : {data.updatedAt}
-          </Text>
-        )}
+        {data.updatedAt && <Text>{t("common:date.lastUpdate", { date: data.updatedAt })}</Text>}
 
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}

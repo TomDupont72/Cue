@@ -39,7 +39,7 @@ export default function UpcomingContent() {
   return (
     <PageContainer className="gap-4">
       <ContentColumn>
-        <Heading level={1}>Episodes à venir</Heading>
+        <Heading level={1}>{t("episode:upcoming.title")}</Heading>
         <WatchSection items={userEpisodesUpcomingQuery.data.episodes} />
       </ContentColumn>
     </PageContainer>

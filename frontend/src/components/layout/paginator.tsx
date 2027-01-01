@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 import {
   Pagination,
   PaginationContent,
@@ -17,16 +15,11 @@ type PaginatorProps = {
 };
 
 export default function Paginator({ currentPage, pageNumber, setCurrentPage }: PaginatorProps) {
-  const { t } = useTranslation();
-
   return (
     <Pagination className="pb-3 flex justify-center">
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious
-            onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))}
-            text={t("series:search.previous")}
-          />
+          <PaginationPrevious onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))} />
         </PaginationItem>
         <PaginationItem>
           <PaginationLink isActive={currentPage == 1} onClick={() => setCurrentPage(1)}>
@@ -73,10 +66,7 @@ export default function Paginator({ currentPage, pageNumber, setCurrentPage }: P
           </PaginationItem>
         ) : null}
         <PaginationItem>
-          <PaginationNext
-            onClick={() => setCurrentPage(Math.min(currentPage + 1, pageNumber))}
-            text={t("series:search.next")}
-          />
+          <PaginationNext onClick={() => setCurrentPage(Math.min(currentPage + 1, pageNumber))} />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
