@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ErrorState } from "@/components/feedback/errorState";
@@ -19,33 +19,37 @@ export default function SeriesContent() {
   const seriesState = useSeriesState();
 
   const seriesQuery = useSeries(seriesState.data?.id ?? 0, seriesState.data?.id !== undefined);
-  const seriesImportPostMutation = useSeriesImportPostMutation();
+  const {
+    mutate: importSeries,
+    error: importError,
+    variables: importId
+  } = useSeriesImportPostMutation();
+  const tmdbId = seriesQuery.isEnabled ? undefined : seriesState.data?.tmdbId;
+  const lastImportId = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    if (!seriesQuery.isEnabled && seriesState.data?.tmdbId) {
-      seriesImportPostMutation.mutate(seriesState.data.tmdbId);
+    if (lastImportId.current === tmdbId) return;
+
+    lastImportId.current = tmdbId;
+    if (tmdbId !== undefined) {
+      importSeries(tmdbId);
     }
-  }, [seriesQuery.isEnabled, seriesState.data?.tmdbId, seriesImportPostMutation]);
+  }, [tmdbId, importSeries]);
 
   if (!seriesState.success || (!seriesState.data?.tmdbId && !seriesState.data?.id)) {
     return <ErrorState error={t("errors:invalidRequest")} />;
   }
 
-  if (seriesQuery.isPending || seriesImportPostMutation.isPending) {
+  if (tmdbId !== undefined && importId === tmdbId && importError) {
+    return <ErrorState error={importError} onRetry={() => importSeries(tmdbId)} />;
+  }
+
+  if (tmdbId !== undefined || seriesQuery.isPending) {
     return <LoadingState />;
   }
 
   if (seriesQuery.isError) {
     return <ErrorState error={seriesQuery.error} onRetry={() => seriesQuery.refetch()} />;
-  }
-
-  if (seriesImportPostMutation.isError && seriesState.data?.tmdbId) {
-    return (
-      <ErrorState
-        error={seriesImportPostMutation.error}
-        onRetry={() => seriesImportPostMutation.mutate(seriesState.data.tmdbId!)}
-      />
-    );
   }
 
   const { episodes, userEpisodes, seasons, series, userSeries, seriesProviders, seriesGenres } =
