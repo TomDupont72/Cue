@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import type { EpisodeRow } from "@/features/episode/types/episode.types";
+import type { SeasonCardEpisode } from "@/features/season/types/season.types";
 import type {
   SeriesDetailsEpisode,
   SeriesDetailsSeason,
@@ -30,16 +30,22 @@ export default function SeriesDetails({
   defaultEpisodeNumber,
   defaultSeasonNumber
 }: SeriesDetailsProps) {
-  const sortedEpisodes = [...episodes].sort((a, b) => a.episodeNumber - b.episodeNumber);
+  const enrichedEpisodes = episodes.map((episode) => ({
+    ...episode,
+    watchedAt:
+      userEpisodes.find((userEpisode) => userEpisode.episodeId === episode.id)?.watchedAt ?? null
+  }));
+  const sortedEpisodes = [...enrichedEpisodes].sort((a, b) => a.episodeNumber - b.episodeNumber);
 
-  const episodesBySeason = sortedEpisodes.reduce<Record<number, EpisodeRow[]>>((acc, episode) => {
-    acc[episode.seasonNumber] ??= [];
-    acc[episode.seasonNumber].push(episode);
+  const episodesBySeason = sortedEpisodes.reduce<Record<number, SeasonCardEpisode[]>>(
+    (acc, episode) => {
+      acc[episode.seasonNumber] ??= [];
+      acc[episode.seasonNumber].push(episode);
 
-    return acc;
-  }, {});
-
-  const watchedEpisodeIds = new Set(userEpisodes.map((userEpisode) => userEpisode.episodeId));
+      return acc;
+    },
+    {}
+  );
 
   const sortedSeasons = [...seasons].sort((a, b) => {
     if (a.seasonNumber === 0) return 1;
@@ -68,7 +74,6 @@ export default function SeriesDetails({
             season={season}
             backdropPath={backdropPath}
             episodes={episodesBySeason[season.seasonNumber] ?? []}
-            watchedEpisodeIds={watchedEpisodeIds}
           />
         ))}
       </Accordion>

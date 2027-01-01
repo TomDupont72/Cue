@@ -5,6 +5,7 @@ import { queryKeys } from "@/lib/queryKeys";
 type UserCacheInvalidationPolicy = (seriesId: number) => readonly InvalidateQueryFilters[];
 type UserCacheCommand =
   | "episodeAdded"
+  | "episodeChanged"
   | "episodeRemoved"
   | "seasonAdded"
   | "seasonRemoved"
@@ -39,6 +40,7 @@ function invalidateUserProjections(
 
 export const userCachePolicy = {
   episodeAdded: invalidateUserProjections,
+  episodeChanged: invalidateUserProjections,
   episodeRemoved: invalidateUserProjections,
   seasonAdded: invalidateUserProjections,
   seasonRemoved: invalidateUserProjections,

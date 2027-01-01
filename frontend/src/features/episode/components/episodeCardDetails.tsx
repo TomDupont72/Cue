@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import type { EpisodeCardEpisode, EpisodeCardSeries } from "@/features/episode/types/episode.types";
 
+import DateTimePicker from "@/components/layout/dateTimePicker";
 import { Heading } from "@/components/layout/heading";
 import Picture from "@/components/layout/picture";
 import { RoundedCheckbox } from "@/components/layout/roundedCheckbox";
@@ -11,6 +12,7 @@ import { Text } from "@/components/layout/text";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SeriesLinkBadge } from "@/features/series/components/seriesLinkBadge";
+import { useUserEpisodePatchMutation } from "@/features/user/hooks/useUserEpisodePatchMutation";
 import { durationToString } from "@/features/user/utils/dates";
 
 type EpisodeCardDetailsProps = {
@@ -20,6 +22,7 @@ type EpisodeCardDetailsProps = {
   onCheckedChange: (checked: boolean) => void;
   isPending: boolean;
   remainingDays: number | null;
+  watchedAt?: string | null;
   displayName: boolean;
   displayEpisodeRedirection: boolean;
 };
@@ -31,10 +34,13 @@ export default function EpisodeCardDetails({
   onCheckedChange,
   isPending,
   remainingDays,
+  watchedAt,
   displayName = false,
   displayEpisodeRedirection = false
 }: EpisodeCardDetailsProps) {
   const { t } = useTranslation();
+
+  const userEpisodePatchMutation = useUserEpisodePatchMutation();
 
   const path = episode.stillPath ?? series.backdropPath;
 
@@ -56,7 +62,20 @@ export default function EpisodeCardDetails({
         {displayName && series.name ? (
           <SeriesLinkBadge seriesId={series.id} name={series.name} className="relative z-20 mb-1" />
         ) : null}
-        <DialogTitle className="font-bold text-xl">{episode.name}</DialogTitle>
+        <div className="flex justify-between">
+          <DialogTitle className="font-bold text-xl">{episode.name}</DialogTitle>
+          {watchedAt ? (
+            <DateTimePicker
+              value={new Date(watchedAt)}
+              onChange={(value) => {
+                userEpisodePatchMutation.mutate(
+                  { seriesId: series.id, episodeId: episode.id },
+                  { watchedAt: value.toISOString() }
+                );
+              }}
+            />
+          ) : null}
+        </div>
         <div className="flex gap-3">
           <Heading level={5} full={false}>
             {episode.seasonNumber === 0

@@ -1,6 +1,7 @@
 import type {
   UserDashboardSummaryGetResponse,
   UserEpisodeDeleteResponse,
+  UserEpisodePatchResponse,
   UserEpisodePostResponse,
   UserEpisodesActivityGetResponse,
   UserEpisodesFeedGetResponse,
@@ -22,7 +23,9 @@ import {
   userSeasonPostParamsSchema,
   userSeasonDeleteParamsSchema,
   userEpisodesActivityGetParamsSchema,
-  userSeriesDeleteParamsSchema
+  userSeriesDeleteParamsSchema,
+  userEpisodePatchParamsSchema,
+  userEpisodePatchBodySchema
 } from "@/features/user/schemas/user.schemas";
 
 export function userSeriesGet(seriesId?: number): Promise<UserSeriesGetResponse> {
@@ -43,6 +46,25 @@ export function userEpisodePost(
       episodeId
     },
     paramsSchema: userEpisodePostParamsSchema
+  });
+}
+
+export function userEpisodePatch(
+  seriesId: number,
+  episodeId: number,
+  watchedAt: string
+): Promise<UserEpisodePatchResponse> {
+  return ApiClient("/user/series/:seriesId/episode/:episodeId", {
+    method: "PATCH",
+    params: {
+      seriesId,
+      episodeId
+    },
+    body: {
+      watchedAt
+    },
+    paramsSchema: userEpisodePatchParamsSchema,
+    bodySchema: userEpisodePatchBodySchema
   });
 }
 

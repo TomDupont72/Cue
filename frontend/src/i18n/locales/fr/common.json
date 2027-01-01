@@ -1,5 +1,10 @@
 {
   "date": {
+    "edit": "Modifier la date et l’heure",
+    "time": "Heure",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "invalidTime": "Cette heure n’existe pas à cette date.",
     "unknown": "Date inconnue",
     "lastUpdate": "Dernière mise à jour"
   },

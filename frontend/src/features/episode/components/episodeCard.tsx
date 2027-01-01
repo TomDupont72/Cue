@@ -22,6 +22,7 @@ type EpisodeCardProps = {
   series: EpisodeCardSeries;
   episode: EpisodeCardEpisode;
   isWatched: boolean;
+  watchedAt?: string | null;
   displayName?: boolean;
   displayEpisodeRedirection?: boolean;
 };
@@ -30,6 +31,7 @@ export default function EpisodeCard({
   series,
   episode,
   isWatched,
+  watchedAt,
   displayName = false,
   displayEpisodeRedirection = false
 }: EpisodeCardProps) {
@@ -140,6 +142,7 @@ export default function EpisodeCard({
           onCheckedChange={handleCheckedChange}
           isPending={userEpisodePostMutation.isPending || userEpisodeDelete.isPending}
           remainingDays={remainingDays}
+          watchedAt={watchedAt}
           displayName={displayName}
           displayEpisodeRedirection={displayEpisodeRedirection}
         />
