@@ -12,7 +12,7 @@ import { Text } from "@/components/layout/text";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SeriesLinkBadge } from "@/features/series/components/seriesLinkBadge";
-import { useUserEpisodePatchMutation } from "@/features/user/hooks/useUserEpisodePatchMutation";
+import { useUserEpisodePatchMutation } from "@/features/user/userEpisode/hooks/useUserEpisodePatchMutation";
 import { durationToString } from "@/features/user/utils/dates";
 
 type EpisodeCardDetailsProps = {

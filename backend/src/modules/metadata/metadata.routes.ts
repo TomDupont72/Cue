@@ -1,9 +1,6 @@
 import type { AppFastifyInstance } from "@/shared/types/fastify.js";
 
-import {
-  metadataSeriesChangesController,
-  metadataSeriesSearchController
-} from "@/modules/metadata/metadata.controller.js";
+import { metadataController } from "@/modules/metadata/metadata.controller.js";
 import {
   metadataSeriesChangesGetResponseSchema,
   metadataSeriesChangesGetSchema,
@@ -21,7 +18,7 @@ export async function metadataRoutes(app: AppFastifyInstance) {
         200: metadataSeriesSearchGetResponseSchema
       }
     },
-    handler: metadataSeriesSearchController.get
+    handler: metadataController.getSeriesSearch
   });
 
   app.get("/series/changes", {
@@ -33,6 +30,6 @@ export async function metadataRoutes(app: AppFastifyInstance) {
         200: metadataSeriesChangesGetResponseSchema
       }
     },
-    handler: metadataSeriesChangesController.get
+    handler: metadataController.getSeriesChanges
   });
 }

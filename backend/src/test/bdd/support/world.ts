@@ -6,7 +6,9 @@ import type { DatabaseFixtureCollection } from "@/test/bdd/data/database/databas
 
 import { buildApp, type AppInstance } from "@/app.js";
 import { seriesService } from "@/modules/series/series.service.js";
-import { userService } from "@/modules/user/user.service.js";
+import { userEpisodeService } from "@/modules/user/userEpisode/userEpisode.service.js";
+import { userSeasonService } from "@/modules/user/userSeason/userSeason.service.js";
+import { userSeriesService } from "@/modules/user/userSeries/userSeries.service.js";
 import { TmdbDouble } from "@/test/bdd/doubles/tmdb.double.js";
 import { PatchScope } from "@/test/bdd/support/patch-scope.js";
 import { TestDatabase } from "@/test/bdd/support/test-database.js";
@@ -124,40 +126,40 @@ export class ApiWorld extends World {
     try {
       if (this.currentDate) {
         const currentDate = new Date(this.currentDate);
-        const episodeFeedGet = userService.episodeFeedGet.bind(userService);
-        const episodeUpcomingGet = userService.episodeUpcomingGet.bind(userService);
-        const episodePost = userService.episodePost.bind(userService);
-        const seasonPost = userService.seasonPost.bind(userService);
-        const seriesPost = userService.seriesPost.bind(userService);
-        const seriesReconcilePost = userService.seriesReconcilePost.bind(userService);
-        const reconcileEpisodesAtCurrentDate = seriesService.reconcilePost.bind(seriesService);
-        const seriesGet = userService.seriesGet.bind(userService);
+        const episodePost = userEpisodeService.post.bind(userEpisodeService);
+        const episodeFeedGet = userEpisodeService.getFeed.bind(userEpisodeService);
+        const episodeUpcomingGet = userEpisodeService.getUpcoming.bind(userEpisodeService);
+        const seasonPost = userSeasonService.post.bind(userSeasonService);
+        const seriesGet = userSeriesService.get.bind(userSeriesService);
+        const seriesPost = userSeriesService.post.bind(userSeriesService);
+        const seriesReconcilePost = userSeriesService.postReconcile.bind(userSeriesService);
+        const reconcileEpisodesAtCurrentDate = seriesService.postReconcile.bind(seriesService);
 
-        const getFeedAtCurrentDate: typeof userService.episodeFeedGet = (userId) =>
+        const getFeedAtCurrentDate: typeof userEpisodeService.getFeed = (userId) =>
           episodeFeedGet(userId, currentDate);
-        const getEpisodesAtCurrentDate: typeof userService.episodeUpcomingGet = (userId) =>
+        const getEpisodesAtCurrentDate: typeof userEpisodeService.getUpcoming = (userId) =>
           episodeUpcomingGet(userId, currentDate);
-        const postEpisodeAtCurrentDate: typeof userService.episodePost = (userId, params) =>
+        const postEpisodeAtCurrentDate: typeof userEpisodeService.post = (userId, params) =>
           episodePost(userId, params, currentDate);
-        const postSeasonAtCurrentDate: typeof userService.seasonPost = (userId, params) =>
+        const postSeasonAtCurrentDate: typeof userSeasonService.post = (userId, params) =>
           seasonPost(userId, params, currentDate);
-        const postSeriesAtCurrentDate: typeof userService.seriesPost = (userId, params, body) =>
+        const postSeriesAtCurrentDate: typeof userSeriesService.post = (userId, params, body) =>
           seriesPost(userId, params, body, currentDate);
-        const reconcileSeriesAtCurrentDate: typeof userService.seriesReconcilePost = (params) =>
+        const reconcileSeriesAtCurrentDate: typeof userSeriesService.postReconcile = (params) =>
           seriesReconcilePost(params, currentDate);
-        const reconcileEpisodesAtFixedDate: typeof seriesService.reconcilePost = (body) =>
+        const reconcileEpisodesAtFixedDate: typeof seriesService.postReconcile = (body) =>
           reconcileEpisodesAtCurrentDate(body, currentDate);
-        const getSeriesAtCurrentDate: typeof userService.seriesGet = (userId, params) =>
+        const getSeriesAtCurrentDate: typeof userSeriesService.get = (userId, params) =>
           seriesGet(userId, params, currentDate);
 
-        scope.replace(userService, "episodeFeedGet", getFeedAtCurrentDate);
-        scope.replace(userService, "episodeUpcomingGet", getEpisodesAtCurrentDate);
-        scope.replace(userService, "episodePost", postEpisodeAtCurrentDate);
-        scope.replace(userService, "seasonPost", postSeasonAtCurrentDate);
-        scope.replace(userService, "seriesPost", postSeriesAtCurrentDate);
-        scope.replace(userService, "seriesReconcilePost", reconcileSeriesAtCurrentDate);
-        scope.replace(seriesService, "reconcilePost", reconcileEpisodesAtFixedDate);
-        scope.replace(userService, "seriesGet", getSeriesAtCurrentDate);
+        scope.replace(userEpisodeService, "getFeed", getFeedAtCurrentDate);
+        scope.replace(userEpisodeService, "getUpcoming", getEpisodesAtCurrentDate);
+        scope.replace(userEpisodeService, "post", postEpisodeAtCurrentDate);
+        scope.replace(userSeasonService, "post", postSeasonAtCurrentDate);
+        scope.replace(userSeriesService, "get", getSeriesAtCurrentDate);
+        scope.replace(userSeriesService, "post", postSeriesAtCurrentDate);
+        scope.replace(userSeriesService, "postReconcile", reconcileSeriesAtCurrentDate);
+        scope.replace(seriesService, "postReconcile", reconcileEpisodesAtFixedDate);
       }
 
       if (this.authenticatedUserId !== undefined) {

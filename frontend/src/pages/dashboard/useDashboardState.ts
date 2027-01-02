@@ -4,7 +4,7 @@ import {
   dashboardConfig,
   type DashboardFilters,
   type DashboardGroupBy
-} from "@/features/user/facets/seriesViews";
+} from "@/features/user/userSeries/facets/seriesViews";
 import { setUrlParams } from "@/lib/utils";
 import {
   dashboardStateSchema,

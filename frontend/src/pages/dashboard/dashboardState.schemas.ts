@@ -1,7 +1,10 @@
 import { z } from "zod";
 
-import { dashboardConfig, type DashboardFilters } from "@/features/user/facets/seriesViews";
-import { userSeriesFacets } from "@/features/user/facets/userSeriesFacets";
+import {
+  dashboardConfig,
+  type DashboardFilters
+} from "@/features/user/userSeries/facets/seriesViews";
+import { userSeriesFacets } from "@/features/user/userSeries/facets/userSeriesFacets";
 import { createFacetSearchParams } from "@/lib/facets/facet.schemas";
 
 const dashboardFilters = createFacetSearchParams(userSeriesFacets, dashboardConfig.filters);

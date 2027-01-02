@@ -1,8 +1,8 @@
 import type { SeriesDisplaySeries } from "@/features/series/types/series.types";
-import type { UserSeriesGetResponse } from "@/features/user/types/user.types";
+import type { UserSeriesGetResponse } from "@/features/user/userSeries/types/userSeries.types";
 
 import { SeriesCard } from "@/features/series/components/seriesCard";
-import { getWatchProgress } from "@/features/user/utils/watchProgress";
+import { getWatchProgress } from "@/features/user/userSeries/utils/watchProgress";
 
 type SeriesDisplayProps = {
   series: SeriesDisplaySeries[];

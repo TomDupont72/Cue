@@ -5,9 +5,9 @@ import { ErrorState } from "@/components/feedback/errorState";
 import { LoadingState } from "@/components/feedback/loadingState";
 import ContentColumn from "@/components/layout/contentColumn";
 import { PageContainer } from "@/components/layout/pageContainer";
-import WatchSection from "@/features/user/components/watchSection";
-import { WATCH_SECTIONS } from "@/features/user/constants/watchSections";
-import { useUserEpisodesFeed } from "@/features/user/hooks/useUserEpisodesFeed";
+import WatchSection from "@/features/user/userEpisode/components/watchSection";
+import { WATCH_SECTIONS } from "@/features/user/userEpisode/constants/watchSections";
+import { useUserEpisodesFeed } from "@/features/user/userEpisode/hooks/useUserEpisodesFeed";
 
 export default function Watchcontent() {
   const { t } = useTranslation();

@@ -12,7 +12,8 @@ import { providerRepository } from "@/modules/provider/provider.repository.js";
 import { seasonRepository } from "@/modules/season/season.repository.js";
 import { seriesRepository } from "@/modules/series/series.repository.js";
 import { syncTmdb } from "@/modules/series/series.rules.js";
-import { userEpisodeRepository, userSeriesRepository } from "@/modules/user/user.repository.js";
+import { userEpisodeRepository } from "@/modules/user/userEpisode/userEpisode.repository.js";
+import { userSeriesRepository } from "@/modules/user/userSeries/userSeries.repository.js";
 import { prisma } from "@/shared/db/prisma.js";
 
 export const seriesService = {
@@ -28,7 +29,7 @@ export const seriesService = {
     return { series, seasons, episodes, userSeries, userEpisodes, seriesProviders, seriesGenres };
   },
 
-  async importPost(userId: string | null, body: SeriesImportPostBody, forceSync = false) {
+  async postImport(userId: string | null, body: SeriesImportPostBody, forceSync = false) {
     const existingSeries = await seriesRepository.getByTmdbId(body.tmdbId);
     const series = existingSeries && !forceSync ? existingSeries : await syncTmdb(body.tmdbId);
     const userSeries = userId ? await userSeriesRepository.getBySeriesId(userId, series.id) : null;
@@ -36,7 +37,7 @@ export const seriesService = {
     return { series, userSeries };
   },
 
-  async reconcilePost(body: SeriesReconcilePostBody, now = new Date()) {
+  async postReconcile(body: SeriesReconcilePostBody, now = new Date()) {
     const tmdbIds = [...new Set(body.tmdbIds)];
     const releaseCutoff = getEpisodeReleaseCutoff(now);
 
