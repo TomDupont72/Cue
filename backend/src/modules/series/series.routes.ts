@@ -1,8 +1,4 @@
-import {
-  seriesController,
-  seriesImportController,
-  seriesReconcileController
-} from "@/modules/series/series.controller.js";
+import { seriesController } from "@/modules/series/series.controller.js";
 import {
   seriesGetResponseSchema,
   seriesGetParamsSchema,
@@ -36,7 +32,7 @@ export async function seriesRoutes(app: AppFastifyInstance) {
         200: seriesImportPostResponseSchema
       }
     },
-    handler: seriesImportController.post
+    handler: seriesController.postImport
   });
 
   app.post("/reconcile", {
@@ -48,6 +44,6 @@ export async function seriesRoutes(app: AppFastifyInstance) {
         200: seriesReconcilePostResponseSchema
       }
     },
-    handler: seriesReconcileController.post
+    handler: seriesController.postReconcile
   });
 }

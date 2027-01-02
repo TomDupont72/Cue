@@ -2,7 +2,8 @@ import type { EpisodeRow } from "@/features/episode/types/episode.types";
 import type { GenreRow } from "@/features/genre/types/genre.types";
 import type { ProviderRow } from "@/features/provider/types/provider.types";
 import type { SeasonRow } from "@/features/season/types/season.types";
-import type { UserEpisodeRow, UserSeriesRow } from "@/features/user/types/user.types";
+import type { UserEpisodeRow } from "@/features/user/userEpisode/types/userEpisode.types";
+import type { UserSeriesRow } from "@/features/user/userSeries/types/userSeries.types";
 import type { Optional } from "@/lib/types";
 
 // =============================================================================

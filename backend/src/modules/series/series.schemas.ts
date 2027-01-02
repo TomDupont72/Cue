@@ -5,7 +5,8 @@ import { genreRowSchema } from "@/modules/genre/genre.db.schemas.js";
 import { providerRowSchema } from "@/modules/provider/provider.db.schemas.js";
 import { seasonRowSchema } from "@/modules/season/season.db.schemas.js";
 import { seriesRowSchema } from "@/modules/series/series.db.schemas.js";
-import { userEpisodeRowSchema, userSeriesRowSchema } from "@/modules/user/user.db.schemas.js";
+import { userEpisodeRowSchema } from "@/modules/user/userEpisode/userEpisode.db.schemas.js";
+import { userSeriesRowSchema } from "@/modules/user/userSeries/userSeries.db.schemas.js";
 
 // =============================================================================
 // API RESPONSE SCHEMAS

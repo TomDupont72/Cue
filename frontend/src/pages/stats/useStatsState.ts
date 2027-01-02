@@ -1,12 +1,12 @@
 import { useSearchParams } from "react-router-dom";
 
-import type { UserEpisodesActivityPeriod } from "@/features/user/constants/userEpisodesActivity";
+import type { UserEpisodesActivityPeriod } from "@/features/user/userEpisode/constants/userEpisodesActivity";
 
 import {
   statsConfig,
   type StatsGroupBy,
   type SeriesDataMetric
-} from "@/features/user/facets/seriesViews";
+} from "@/features/user/userSeries/facets/seriesViews";
 import { setUrlListParam, setUrlParams } from "@/lib/utils";
 import { statsStateSchema } from "@/pages/stats/statsState.schemas";
 

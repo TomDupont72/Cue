@@ -17,6 +17,9 @@ import { authRoutes } from "@/modules/auth/auth.routes.js";
 import { metadataRoutes } from "@/modules/metadata/metadata.routes.js";
 import { seriesRoutes } from "@/modules/series/series.routes.js";
 import { userRoutes } from "@/modules/user/user.routes.js";
+import { userEpisodeRoutes } from "@/modules/user/userEpisode/userEpisode.routes.js";
+import { userSeasonRoutes } from "@/modules/user/userSeason/userSeason.routes.js";
+import { userSeriesRoutes } from "@/modules/user/userSeries/userSeries.routes.js";
 import { env } from "@/shared/config/env.js";
 import { apiErrorHandler } from "@/shared/errors/errors.handler.js";
 import { logger } from "@/shared/logger/logger.js";
@@ -53,7 +56,7 @@ export async function buildApp({
       openapi: {
         info: {
           title: "Cue API",
-          version: "1.2.1"
+          version: "1.5.0"
         },
         tags: [
           {
@@ -113,6 +116,9 @@ export async function buildApp({
   await app.register(metadataRoutes, { prefix: "/api/metadata" });
   await app.register(seriesRoutes, { prefix: "/api/series" });
   await app.register(userRoutes, { prefix: "/api/user" });
+  await app.register(userEpisodeRoutes, { prefix: "/api/user" });
+  await app.register(userSeasonRoutes, { prefix: "/api/user" });
+  await app.register(userSeriesRoutes, { prefix: "/api/user" });
 
   await app.ready();
 

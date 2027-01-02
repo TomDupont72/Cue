@@ -5,11 +5,11 @@ import { LoadingState } from "@/components/feedback/loadingState";
 import { Heading } from "@/components/layout/heading";
 import { PageContainer } from "@/components/layout/pageContainer";
 import { PageSection } from "@/components/layout/pageSection";
-import UserEpisodesDataAreaChart from "@/features/user/components/userEpisodesDataAreaChart";
-import UserSeriesDataDonutChart from "@/features/user/components/UserSeriesDataDonutChart";
-import UserSeriesDataPieChart from "@/features/user/components/userSeriesDataPieChart";
-import { useUserEpisodesActivity } from "@/features/user/hooks/useUserEpisodesActivity";
-import { useUserSeries } from "@/features/user/hooks/useUserSeries";
+import UserEpisodesDataAreaChart from "@/features/user/userEpisode/components/userEpisodesDataAreaChart";
+import { useUserEpisodesActivity } from "@/features/user/userEpisode/hooks/useUserEpisodesActivity";
+import UserSeriesDataDonutChart from "@/features/user/userSeries/components/userSeriesDataDonutChart";
+import UserSeriesDataPieChart from "@/features/user/userSeries/components/userSeriesDataPieChart";
+import { useUserSeries } from "@/features/user/userSeries/hooks/useUserSeries";
 import { useStatsState } from "@/pages/stats/useStatsState";
 
 export default function StatsContent() {

@@ -9,8 +9,8 @@ import { RoundedCheckbox } from "@/components/layout/roundedCheckbox";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import EpisodeCard from "@/features/episode/components/episodeCard";
 import { isEpisodeReleased } from "@/features/episode/utils/episodeRelease";
-import { useUserSeasonDelete } from "@/features/user/hooks/useUserSeasonDelete";
-import { useUserSeasonPostMutation } from "@/features/user/hooks/useUserSeasonPostMutation";
+import { useUserSeasonDeleteMutation } from "@/features/user/userSeason/hooks/useUserSeasonDeleteMutation";
+import { useUserSeasonPostMutation } from "@/features/user/userSeason/hooks/useUserSeasonPostMutation";
 
 type SeasonCardProps = {
   seriesId: number;
@@ -28,7 +28,7 @@ export default function SeasonCard({ seriesId, season, backdropPath, episodes }:
   const watchedCount = releasedEpisodes.filter((episode) => episode.watchedAt).length;
 
   const userSeasonPostMutation = useUserSeasonPostMutation();
-  const userSeasonDelete = useUserSeasonDelete();
+  const userSeasonDeleteMutation = useUserSeasonDeleteMutation();
   const params = { seriesId, seasonId: season.id };
 
   function handleCheckedChange(checked: boolean) {
@@ -69,7 +69,7 @@ export default function SeasonCard({ seriesId, season, backdropPath, episodes }:
           disabled={
             releasedEpisodes.length === 0 ||
             userSeasonPostMutation.isPending ||
-            userSeasonDelete.isPending
+            userSeasonDeleteMutation.isPending
           }
           absolute="right-center"
         />
@@ -98,7 +98,7 @@ export default function SeasonCard({ seriesId, season, backdropPath, episodes }:
         description={t("common:actions.deleteWarning")}
         confirmLabel={t("common:actions.delete")}
         variant="destructive"
-        onConfirm={() => userSeasonDelete.mutateAsync(params)}
+        onConfirm={() => userSeasonDeleteMutation.mutateAsync(params)}
       />
     </AccordionItem>
   );

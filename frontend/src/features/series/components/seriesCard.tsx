@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 import type { SeriesCardSeries } from "@/features/series/types/series.types";
-import type { UserSeriesStatus } from "@/features/user/constants/userSeriesStatus";
+import type { UserSeriesStatus } from "@/features/user/userSeries/constants/userSeriesStatus";
 
 import Picture from "@/components/layout/picture";
 import { Text } from "@/components/layout/text";
 import { Card, CardContent } from "@/components/ui/card";
-import StatusProgressBar from "@/features/user/components/statusProgressBar";
+import StatusProgressBar from "@/features/user/userSeries/components/statusProgressBar";
 import { getYear } from "@/lib/utils";
 
 type SeriesCardProps = {

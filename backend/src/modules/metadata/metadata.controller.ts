@@ -7,23 +7,21 @@ import type {
 
 import { metadataService } from "@/modules/metadata/metadata.service.js";
 
-export const metadataSeriesSearchController = {
-  async get(
+export const metadataController = {
+  async getSeriesSearch(
     request: FastifyRequest<{ Querystring: MetadataSeriesSearchGet }>,
     reply: FastifyReply
   ) {
-    const results = await metadataService.seriesSearchGet(request.query);
+    const results = await metadataService.getSeriesSearch(request.query);
 
     return reply.send(results);
-  }
-};
+  },
 
-export const metadataSeriesChangesController = {
-  async get(
+  async getSeriesChanges(
     request: FastifyRequest<{ Querystring: MetadataSeriesChangesGet }>,
     reply: FastifyReply
   ) {
-    const results = await metadataService.seriesChangesGet(request.query);
+    const results = await metadataService.getSeriesChanges(request.query);
 
     return reply.send(results);
   }

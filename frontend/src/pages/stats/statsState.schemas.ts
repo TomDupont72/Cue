@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { statsConfig } from "@/features/user/facets/seriesViews";
-import { userSeriesFacets } from "@/features/user/facets/userSeriesFacets";
+import { statsConfig } from "@/features/user/userSeries/facets/seriesViews";
+import { userSeriesFacets } from "@/features/user/userSeries/facets/userSeriesFacets";
 import { createFacetSearchParams } from "@/lib/facets/facet.schemas";
 
 export const statsStateSchema = z.object({

@@ -7,9 +7,9 @@ import { Heading } from "@/components/layout/heading";
 import { PageContainer } from "@/components/layout/pageContainer";
 import { PageSection } from "@/components/layout/pageSection";
 import UserDashboardSummaryWidget from "@/features/user/components/userDashboardSummaryWidget";
-import { UserSeriesLibrary } from "@/features/user/components/userSeriesLibrary";
 import { useUserDashboardSummary } from "@/features/user/hooks/useUserDashboardSummary";
-import { useUserSeries } from "@/features/user/hooks/useUserSeries";
+import { UserSeriesLibrary } from "@/features/user/userSeries/components/userSeriesLibrary";
+import { useUserSeries } from "@/features/user/userSeries/hooks/useUserSeries";
 import { useDashboardState } from "@/pages/dashboard/useDashboardState";
 
 export default function DashboardContent() {

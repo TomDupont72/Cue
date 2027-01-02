@@ -10,7 +10,7 @@ import SeriesDetails from "@/features/series/components/seriesDetails";
 import { SeriesOverview } from "@/features/series/components/seriesOverview";
 import { useSeries } from "@/features/series/hooks/useSeries";
 import { useSeriesImportPostMutation } from "@/features/series/hooks/useSeriesImportPostMutation";
-import { getWatchProgress } from "@/features/user/utils/watchProgress";
+import { getWatchProgress } from "@/features/user/userSeries/utils/watchProgress";
 import { useSeriesState } from "@/pages/series/useSeriesState";
 
 export default function SeriesContent() {

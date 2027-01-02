@@ -6,8 +6,8 @@ import { LoadingState } from "@/components/feedback/loadingState";
 import ContentColumn from "@/components/layout/contentColumn";
 import { Heading } from "@/components/layout/heading";
 import { PageContainer } from "@/components/layout/pageContainer";
-import WatchSection from "@/features/user/components/watchSection";
-import { useUserEpisodesUpcoming } from "@/features/user/hooks/useUserEpisodesUpcoming";
+import WatchSection from "@/features/user/userEpisode/components/watchSection";
+import { useUserEpisodesUpcoming } from "@/features/user/userEpisode/hooks/useUserEpisodesUpcoming";
 
 export default function UpcomingContent() {
   const { t } = useTranslation();

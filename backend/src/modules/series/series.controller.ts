@@ -12,25 +12,24 @@ export const seriesController = {
     const results = await seriesService.get(request.user.id, request.params);
 
     return reply.send(results);
-  }
-};
+  },
 
-export const seriesImportController = {
-  async post(request: FastifyRequest<{ Body: SeriesImportPostBody }>, reply: FastifyReply) {
+  async postImport(request: FastifyRequest<{ Body: SeriesImportPostBody }>, reply: FastifyReply) {
     const isWorker = request.worker?.isWorker ?? false;
-    const results = await seriesService.importPost(
+    const results = await seriesService.postImport(
       request.worker?.isWorker ? null : request.user.id,
       request.body,
       isWorker
     );
 
     return reply.send(results);
-  }
-};
+  },
 
-export const seriesReconcileController = {
-  async post(request: FastifyRequest<{ Body: SeriesReconcilePostBody }>, reply: FastifyReply) {
-    const result = await seriesService.reconcilePost(request.body);
+  async postReconcile(
+    request: FastifyRequest<{ Body: SeriesReconcilePostBody }>,
+    reply: FastifyReply
+  ) {
+    const result = await seriesService.postReconcile(request.body);
 
     return reply.send(result);
   }
